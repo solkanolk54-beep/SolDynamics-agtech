@@ -214,6 +214,23 @@ export interface TranslationBundle {
       exportedMessage: string;
       calibratedMessage: string;
     };
+    workspace: {
+      tabLive: string;
+      tabSpecs: string;
+      mqttTitle: string;
+      mqttSubtitle: string;
+      restTitle: string;
+      restMethodCol: string;
+      restPathCol: string;
+      restGuardCol: string;
+      schemaTitle: string;
+      schemaSubtitle: string;
+      liveCheckTitle: string;
+      liveCheckHint: string;
+      liveCheckBtn: string;
+      liveCheckLoading: string;
+      syncBatchConfirmed: string;
+    };
   };
   footer: {
     copyright: string;
@@ -549,6 +566,23 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         exportedMessage: 'GeoJSON boundary & NDVI layers exported for active parcel.',
         calibratedMessage: 'RTK antenna lever-arm offset calibrated (±0.2 cm).',
       },
+      workspace: {
+        tabLive: 'Live GIS & Telemetry',
+        tabSpecs: 'API, MQTT & PostGIS Spec',
+        mqttTitle: 'MQTT Broker Topic Taxonomy (TLS 1.3 + mTLS)',
+        mqttSubtitle: 'Deterministic telemetry, command fail-safe bridges, and Last-Will status topics scoped by organization_id.',
+        restTitle: 'REST API v1 Contract & Tenant RLS',
+        restMethodCol: 'Method',
+        restPathCol: 'Endpoint',
+        restGuardCol: 'Guard / Policy',
+        schemaTitle: 'PostgreSQL + PostGIS Multi-Tenant Schema',
+        schemaSubtitle: 'GIST spatial indexing, time-partitioned telemetry, and row-level tenant isolation (db/schema.sql).',
+        liveCheckTitle: 'Live Backend Endpoint Probe',
+        liveCheckHint: 'Queries /api/v1/parcels and /api/v1/parcels/parcel-mila/ndvi from the running Express backend.',
+        liveCheckBtn: 'Run Live API Check',
+        liveCheckLoading: 'Querying /api/v1/*',
+        syncBatchConfirmed: 'Offline batch committed to /api/v1/sync/batch',
+      },
     },
     footer: {
       copyright: '© 2026 SolDynbamics agtech. Precision hardware, GIS intelligence, and sovereign field data.',
@@ -882,6 +916,23 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         exportedMessage: 'Limites GeoJSON et couches NDVI exportées pour la parcelle active.',
         calibratedMessage: 'Bras de levier d’antenne RTK calibré (±0,2 cm).',
       },
+      workspace: {
+        tabLive: 'SIG & Télémétrie',
+        tabSpecs: 'Spécification API, MQTT & PostGIS',
+        mqttTitle: 'Taxonomie des Topics MQTT (TLS 1.3 + mTLS)',
+        mqttSubtitle: 'Flux de télémétrie, commandes sécurisées avec timeout et statut LWT isolés par organization_id.',
+        restTitle: 'Contrat REST API v1 & Isolation RLS',
+        restMethodCol: 'Méthode',
+        restPathCol: 'Point d’accès',
+        restGuardCol: 'Sécurité / RLS',
+        schemaTitle: 'Schéma PostgreSQL + PostGIS Multi-Locataire',
+        schemaSubtitle: 'Indexation spatiale GIST, partitions temporelles et politiques RLS (db/schema.sql).',
+        liveCheckTitle: 'Vérification API en Direct',
+        liveCheckHint: 'Interroge /api/v1/parcels et /api/v1/parcels/parcel-mila/ndvi sur le serveur Express actif.',
+        liveCheckBtn: 'Tester l’API en Direct',
+        liveCheckLoading: 'Requête /api/v1/*',
+        syncBatchConfirmed: 'Lot hors ligne synchronisé via /api/v1/sync/batch',
+      },
     },
     footer: {
       copyright: '© 2026 SolDynbamics agtech. Matériel de précision, SIG et souveraineté des données agricoles.',
@@ -1214,6 +1265,23 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         restricted: 'مقيد حسب الدور',
         exportedMessage: 'تم تصدير حدود القطعة وطبقات NDVI بصيغة GeoJSON.',
         calibratedMessage: 'تمت معايرة إزاحة هوائي RTK بدقة (±0.2 سم).',
+      },
+      workspace: {
+        tabLive: 'الخريطة والقياس المباشر',
+        tabSpecs: 'بروتوكولات API و MQTT و PostGIS',
+        mqttTitle: 'هيكل قنوات MQTT Broker (TLS 1.3 + mTLS)',
+        mqttSubtitle: 'تدفق بيانات الحساسات، أوامر التحكم الآمنة، وحالة الاتصال الأخيرة معزولة حسب organization_id.',
+        restTitle: 'واجهة REST API v1 وسياسات عزل البيانات RLS',
+        restMethodCol: 'الطلب',
+        restPathCol: 'المسار',
+        restGuardCol: 'الحماية / السياسة',
+        schemaTitle: 'مخطط قاعدة البيانات PostgreSQL + PostGIS',
+        schemaSubtitle: 'فهرسة مكانية GIST، تقسيم الجداول الزمنية، وعزل المستأجرين RLS من ملف db/schema.sql.',
+        liveCheckTitle: 'فحص مباشر لنقاط النهاية الخلفية',
+        liveCheckHint: 'يستعلم مباشرة من /api/v1/parcels و /api/v1/parcels/parcel-mila/ndvi على خادم Express.',
+        liveCheckBtn: 'تشغيل فحص API المباشر',
+        liveCheckLoading: 'جاري الاستعلام...',
+        syncBatchConfirmed: 'تمت مزامنة الدفعة بنجاح عبر /api/v1/sync/batch',
       },
     },
     footer: {

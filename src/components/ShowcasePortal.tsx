@@ -104,7 +104,9 @@ export const ShowcasePortal: React.FC<ShowcasePortalProps> = ({
     );
   };
 
-  const handleDiagnosisSubmit = (e: React.FormEvent) => {
+  const [isSubmittingQuote, setIsSubmittingQuote] = useState(false);
+
+  const handleDiagnosisSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const input = {
       farmName,
@@ -123,9 +125,31 @@ export const ShowcasePortal: React.FC<ShowcasePortalProps> = ({
       return;
     }
 
-    const report = generateFieldDiagnosis(input);
-    setActiveReport(report);
-    onSaveReport(report);
+    setIsSubmittingQuote(true);
+    try {
+      const response = await fetch('/api/v1/public/quotes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(input),
+      });
+      if (response.ok) {
+        const data = (await response.json()) as { quote?: FieldDiagnosisReport };
+        if (data.quote) {
+          setActiveReport(data.quote);
+          onSaveReport(data.quote);
+          return;
+        }
+      }
+      const fallbackReport = generateFieldDiagnosis(input);
+      setActiveReport(fallbackReport);
+      onSaveReport(fallbackReport);
+    } catch {
+      const fallbackReport = generateFieldDiagnosis(input);
+      setActiveReport(fallbackReport);
+      onSaveReport(fallbackReport);
+    } finally {
+      setIsSubmittingQuote(false);
+    }
   };
 
   const handleResetDiagnosis = () => {
@@ -692,7 +716,8 @@ export const ShowcasePortal: React.FC<ShowcasePortalProps> = ({
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-lg bg-[#163C29] hover:bg-[#1E5B3C] text-white text-sm font-semibold transition-colors cursor-pointer min-h-[44px]"
+                  disabled={isSubmittingQuote}
+                  className="px-5 py-2.5 rounded-lg bg-[#163C29] hover:bg-[#1E5B3C] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer min-h-[44px]"
                 >
                   {t.diagnosis.form.submitBtn}
                 </button>

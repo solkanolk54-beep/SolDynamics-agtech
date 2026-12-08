@@ -120,6 +120,9 @@ export default function App() {
 
   const handleDeleteReport = (id: string) => {
     setSavedReports((prev) => prev.filter((r) => r.id !== id));
+    fetch(`/api/v1/public/quotes/${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => {
+      // Ignore network errors for locally cached diagnostics
+    });
   };
 
   const handleNavigateSection = (sectionId: string) => {
