@@ -1,0 +1,6 @@
+{
+  "name": "Soldsynamics AgTech",
+  "description": "Precision agriculture ecosystem bridging GNSS/RTK auto-steering hardware, satellite NDVI spatial intelligence, IoT telemetry, and offline-first field command.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
