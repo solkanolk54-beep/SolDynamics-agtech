@@ -236,6 +236,24 @@ export interface TranslationBundle {
       openApiSubtitle: string;
       downloadOpenApiBtn: string;
       redTeamBtn: string;
+      redTeamAudit: {
+        title: string;
+        subtitle: string;
+        runAuditBtn: string;
+        exportAuditBtn: string;
+        statusPending: string;
+        statusPassed: string;
+        categories: {
+          multi_tenancy: string;
+          iot_mqtt_hw: string;
+          gis_offline_sync: string;
+        };
+        items: Array<{
+          id: string;
+          category: 'multi_tenancy' | 'iot_mqtt_hw' | 'gis_offline_sync';
+          title: string;
+        }>;
+      };
     };
   };
   footer: {
@@ -594,6 +612,31 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         openApiSubtitle: 'Canonical openapi.yaml for TypeScript codegen plus live validation checks for GeoJSON limits, max_duration_sec, and idempotency_key replay.',
         downloadOpenApiBtn: 'Download openapi.yaml',
         redTeamBtn: 'Run Security & Contract Probe',
+        redTeamAudit: {
+          title: 'Red Team Penetration & Hardening Checklist (10 Controls)',
+          subtitle: 'Live verification matrix covering tenant isolation, MQTT/mTLS hardware defense, and GeoJSON/edge-sync resilience.',
+          runAuditBtn: 'Run 10-Point Red Team Audit',
+          exportAuditBtn: 'Export Audit Report',
+          statusPending: 'Ready to Verify',
+          statusPassed: 'Verified',
+          categories: {
+            multi_tenancy: '1. Multi-Tenancy & Auth',
+            iot_mqtt_hw: '2. IoT, MQTT & Hardware',
+            gis_offline_sync: '3. GIS & Offline Sync',
+          },
+          items: [
+            { id: 'idor_bola', category: 'multi_tenancy', title: 'IDOR / BOLA prevention on organization_id, parcel_id & device_id across REST/WS' },
+            { id: 'rls_tables', category: 'multi_tenancy', title: 'PostgreSQL Row-Level Security (RLS) enforced on parcels, guidance_lines, operations & satellite' },
+            { id: 'rbac_escalation', category: 'multi_tenancy', title: 'RBAC isolation blocking operator escalation to security settings, users & schedules' },
+            { id: 'mtls_x509', category: 'iot_mqtt_hw', title: 'Strict X.509 mTLS handshake blocking anonymous, expired, or CRL-revoked devices' },
+            { id: 'mqtt_acl', category: 'iot_mqtt_hw', title: 'MQTT broker ACL isolating org topics and blocking device-side cmd/valve publishes' },
+            { id: 'valve_failsafe_replay', category: 'iot_mqtt_hw', title: 'Command replay nonce protection & mandatory max_duration_sec (1..14400) failsafe' },
+            { id: 'ota_jtag_hardening', category: 'iot_mqtt_hw', title: 'Production JTAG/SWD lock, Ed25519 signed OTA updates & anti-downgrade guard' },
+            { id: 'geojson_dos', category: 'gis_offline_sync', title: 'GeoJSON DoS resilience capping malformed or oversized (>2,000 vertex) polygons' },
+            { id: 'offline_sync_tamper', category: 'gis_offline_sync', title: 'Offline SQLite payload checksum validation & per-op idempotency_key deduplication' },
+            { id: 'public_rate_spam', category: 'gis_offline_sync', title: 'Public calculator & quote rate limiting, honeypot spam trap & injection filtering' },
+          ],
+        },
       },
     },
     footer: {
@@ -950,6 +993,31 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         openApiSubtitle: 'Contrat openapi.yaml pour génération TypeScript et vérification en direct des limites GeoJSON, max_duration_sec et idempotency_key.',
         downloadOpenApiBtn: 'Télécharger openapi.yaml',
         redTeamBtn: 'Lancer Vérification Contrat & Sécurité',
+        redTeamAudit: {
+          title: 'Liste de Contrôle Red Team & Sécurité (10 Points)',
+          subtitle: 'Matrice de vérification en direct couvrant isolation multi-locataire, MQTT/mTLS matériel et résilience SIG/hors ligne.',
+          runAuditBtn: 'Exécuter Audit Red Team (10 Points)',
+          exportAuditBtn: 'Exporter Rapport JSON',
+          statusPending: 'Prêt',
+          statusPassed: 'Vérifié',
+          categories: {
+            multi_tenancy: '1. Isolation & Authentification',
+            iot_mqtt_hw: '2. IoT, MQTT & Matériel',
+            gis_offline_sync: '3. SIG & Synchro Hors Ligne',
+          },
+          items: [
+            { id: 'idor_bola', category: 'multi_tenancy', title: 'Protection IDOR / BOLA sur organization_id, parcel_id et device_id (REST/WS)' },
+            { id: 'rls_tables', category: 'multi_tenancy', title: 'Isolation Row-Level Security (RLS) active sur parcelles, lignes AB, opérations et satellite' },
+            { id: 'rbac_escalation', category: 'multi_tenancy', title: 'Matrice RBAC bloquant l’accès opérateur aux paramètres sécurité et gestion utilisateurs' },
+            { id: 'mtls_x509', category: 'iot_mqtt_hw', title: 'Authentification mTLS X.509 bloquant connexions anonymes, expirées ou révoquées' },
+            { id: 'mqtt_acl', category: 'iot_mqtt_hw', title: 'Règles ACL MQTT isolant les topics par organisation et bloquant la publication cmd/*' },
+            { id: 'valve_failsafe_replay', category: 'iot_mqtt_hw', title: 'Protection anti-rejeu (nonce) sur cmd/valve et délai failsafe obligatoire (1..14400 s)' },
+            { id: 'ota_jtag_hardening', category: 'iot_mqtt_hw', title: 'Verrouillage JTAG/SWD en production, signature OTA Ed25519 et anti-retour version' },
+            { id: 'geojson_dos', category: 'gis_offline_sync', title: 'Résilience DoS GeoJSON rejetant les géométries malformées ou > 2 000 sommets' },
+            { id: 'offline_sync_tamper', category: 'gis_offline_sync', title: 'Contrôle d’intégrité SHA-256 SQLite et déduplication via idempotency_key par opération' },
+            { id: 'public_rate_spam', category: 'gis_offline_sync', title: 'Limitation de débit publique (60 req/min), piège anti-bot et filtrage d’injection' },
+          ],
+        },
       },
     },
     footer: {
@@ -1306,6 +1374,31 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         openApiSubtitle: 'ملف openapi.yaml المرجعي لتوليد أنواع TypeScript مع فحص مباشر لحدود GeoJSON ومهلة max_duration_sec ومنع التكرار.',
         downloadOpenApiBtn: 'تنزيل openapi.yaml',
         redTeamBtn: 'تشغيل فحص الأمان والعقود',
+        redTeamAudit: {
+          title: 'قائمة الفحص الأمني لفريق الاختبار الأمني (Red Team Checklist)',
+          subtitle: 'مصفوفة تحقق مباشرة تشمل عزل المستأجرين، أمان MQTT/mTLS والعتاد، ومقاومة البيانات الجغرافية والمزامنة.',
+          runAuditBtn: 'تشغيل الفحص الأمني الشامل (10 ضوابط)',
+          exportAuditBtn: 'تصدير تقرير التدقيق',
+          statusPending: 'جاهز للفحص',
+          statusPassed: 'ناجح',
+          categories: {
+            multi_tenancy: '1. عزل المستأجرين والصلاحيات',
+            iot_mqtt_hw: '2. أمن إنترنت الأشياء و MQTT والعتاد',
+            gis_offline_sync: '3. البيانات الجغرافية والمزامنة دون اتصال',
+          },
+          items: [
+            { id: 'idor_bola', category: 'multi_tenancy', title: 'اختبار تجاوز الصلاحيات (IDOR / BOLA) على organization_id و parcel_id و device_id' },
+            { id: 'rls_tables', category: 'multi_tenancy', title: 'تفعيل Row-Level Security (RLS) على جداول parcels و guidance_lines و operations و satellite' },
+            { id: 'rbac_escalation', category: 'multi_tenancy', title: 'مراجعة أدوار RBAC ومنع المشغّل من تعديل إعدادات الأمان أو إدارة المستخدمين' },
+            { id: 'mtls_x509', category: 'iot_mqtt_hw', title: 'فرض شهادات mTLS X.509 ومنع الاتصال المجهول أو الشهادات المنتهية والملغاة' },
+            { id: 'mqtt_acl', category: 'iot_mqtt_hw', title: 'قواعد ACL في وسيط MQTT لمنع التداخل بين المؤسسات وحظر النشر على cmd/*' },
+            { id: 'valve_failsafe_replay', category: 'iot_mqtt_hw', title: 'منع هجمات إعادة الإرسال على cmd/valve وفرض المهلة الزمنية max_duration_sec' },
+            { id: 'ota_jtag_hardening', category: 'iot_mqtt_hw', title: 'إغلاق منافذ JTAG/SWD في الإنتاج، توقيع تحديثات OTA (Ed25519) ومنع التراجع' },
+            { id: 'geojson_dos', category: 'gis_offline_sync', title: 'مقاومة ملفات GeoJSON المشوّهة أو الضخمة (> 2000 نقطة) لمنع استنزاف الموارد (DoS)' },
+            { id: 'offline_sync_tamper', category: 'gis_offline_sync', title: 'التحقق من سلامة بيانات SQLite المحلية ومنع التكرار والتلاعب عبر /sync/batch' },
+            { id: 'public_rate_spam', category: 'gis_offline_sync', title: 'حماية /public/calculator/estimate و /public/quotes ضد الحشو الآلي والحقن وتحديد الطلبات' },
+          ],
+        },
       },
     },
     footer: {

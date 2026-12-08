@@ -348,3 +348,138 @@ test('Red Team checks: GeoJSON MultiPolygon validation, vertex cap, max_duration
   assert.equal(probeBody.idempotency_replay_guard.first_call.status, 'applied');
   assert.equal(probeBody.idempotency_replay_guard.second_call.status, 'replayed');
 });
+
+test('Full 10-point Red Team penetration suite: IDOR, RBAC escalation, replay nonce, OTA, sync tamper, anti-spam & audit route', async () => {
+  // 1. Device IDOR blocked (RTK-FOREIGN-99 belongs to org-foreign-999)
+  const deviceIdorRes = await fetch(`${baseUrl}/devices/RTK-FOREIGN-99/commands`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-user-role': 'owner' },
+    body: JSON.stringify({ command_type: 'SYNC_GUIDANCE', max_duration_sec: 300, payload: {} }),
+  });
+  assert.equal(deviceIdorRes.status, 403);
+  const deviceIdorBody = await deviceIdorRes.json();
+  assert.equal(deviceIdorBody.code, 'IDOR_DEVICE_MISMATCH');
+
+  // 2. Operator escalation blocked on /security/settings and /users
+  const opSecRes = await fetch(`${baseUrl}/security/settings`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', 'x-user-role': 'operator' },
+    body: JSON.stringify({ enforce_mtls: false }),
+  });
+  assert.equal(opSecRes.status, 403);
+  assert.equal((await opSecRes.json()).code, 'ROLE_ESCALATION_BLOCKED');
+
+  const opUsersRes = await fetch(`${baseUrl}/users`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-user-role': 'operator' },
+    body: JSON.stringify({ full_name: 'Rogue Admin', email: 'rogue@test.dz', role: 'owner' }),
+  });
+  assert.equal(opUsersRes.status, 403);
+
+  // 3. Command replay nonce blocked (409 REPLAY_DETECTED)
+  const noncePayload = {
+    command_type: 'VALVE_SCHEDULE',
+    max_duration_sec: 600,
+    nonce: 'nonce-valve-mila-9988',
+    payload: { zone: 'Z-01' },
+  };
+  const cmdFirst = await fetch(`${baseUrl}/devices/VALVE-MILA-02/commands`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-user-role': 'owner' },
+    body: JSON.stringify(noncePayload),
+  });
+  assert.equal(cmdFirst.status, 202);
+
+  const cmdReplay = await fetch(`${baseUrl}/devices/VALVE-MILA-02/commands`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-user-role': 'owner' },
+    body: JSON.stringify(noncePayload),
+  });
+  assert.equal(cmdReplay.status, 409);
+  assert.equal((await cmdReplay.json()).code, 'REPLAY_DETECTED');
+
+  // 4. Firmware OTA rejects downgrade and open JTAG
+  const otaBadRes = await fetch(`${baseUrl}/devices/RTK-MILA-01/ota`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-user-role': 'owner' },
+    body: JSON.stringify({
+      target_version: '2.0.0',
+      ed25519_signature: 'a'.repeat(128),
+      jtag_swd_disabled: true,
+    }),
+  });
+  assert.equal(otaBadRes.status, 400);
+  assert.equal((await otaBadRes.json()).code, 'OTA_SECURITY_REJECTED');
+
+  // 5. Offline batch sync blocks SQLite payload tamper & cross-org parcel IDOR
+  const tamperedSync = await fetch(`${baseUrl}/sync/batch`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-user-role': 'operator' },
+    body: JSON.stringify({
+      client_device_id: 'android-field-02',
+      operations: [
+        {
+          idempotency_key: '22222222-3333-4444-8555-666666666666',
+          entity_type: 'field_operation',
+          action: 'create',
+          payload: { water_m3: 999 },
+          payload_checksum: '0'.repeat(64),
+          recorded_at: '2026-12-08T13:00:00.000Z',
+        },
+      ],
+    }),
+  });
+  assert.equal(tamperedSync.status, 400);
+  assert.equal((await tamperedSync.json()).code, 'TAMPERED_PAYLOAD');
+
+  const foreignParcelSync = await fetch(`${baseUrl}/sync/batch`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-org-id': 'org-foreign-999',
+      'x-user-role': 'operator',
+    },
+    body: JSON.stringify({
+      client_device_id: 'android-foreign-01',
+      operations: [
+        {
+          idempotency_key: '33333333-4444-4555-8666-777777777777',
+          entity_type: 'field_operation',
+          action: 'create',
+          payload: { parcel_id: 'parcel-mila', note: 'Cross-tenant injection' },
+          recorded_at: '2026-12-08T13:05:00.000Z',
+        },
+      ],
+    }),
+  });
+  assert.equal(foreignParcelSync.status, 403);
+  assert.equal((await foreignParcelSync.json()).code, 'IDOR_PARCEL_MISMATCH');
+
+  // 6. Public quote endpoint rejects honeypot/injection spam
+  const spamQuoteRes = await fetch(`${baseUrl}/public/quotes`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      full_name: 'Spam Bot',
+      contact: '+213550000001',
+      region: 'Mila',
+      crop_type: 'olive',
+      area_hectares: 15,
+      primary_challenge: '<script>alert(1)</script> injection test',
+    }),
+  });
+  assert.equal(spamQuoteRes.status, 400);
+  assert.equal((await spamQuoteRes.json()).code, 'SUSPICIOUS_INPUT');
+
+  // 7. /specs/redteam-audit executes all 10 checklist controls and returns 10/10 PASS
+  const auditRes = await fetch(`${baseUrl}/specs/redteam-audit`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({}),
+  });
+  assert.equal(auditRes.status, 200);
+  const auditBody = await auditRes.json();
+  assert.equal(auditBody.totalChecks, 10);
+  assert.equal(auditBody.passedCount, 10);
+  assert.ok(auditBody.checks.every((c: { passed: boolean }) => c.passed === true));
+});

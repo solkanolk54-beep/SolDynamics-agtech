@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  CheckCircle2,
   Database,
   Download,
   FileCode2,
@@ -57,6 +58,21 @@ interface ArchitectureSpecPayload {
   recentCommandAuditCount: number;
 }
 
+interface RedTeamAuditCheck {
+  id: string;
+  category: 'multi_tenancy' | 'iot_mqtt_hw' | 'gis_offline_sync';
+  passed: boolean;
+  guardCode: string;
+  evidence: string;
+}
+
+interface RedTeamAuditResponse {
+  auditedAt: string;
+  totalChecks: number;
+  passedCount: number;
+  checks: RedTeamAuditCheck[];
+}
+
 export const CommandDashboard: React.FC<CommandDashboardProps> = ({
   t,
   language,
@@ -93,8 +109,10 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
   const [archSpec, setArchSpec] = useState<ArchitectureSpecPayload | null>(null);
   const [liveProbeJson, setLiveProbeJson] = useState<string | null>(null);
   const [redTeamProbeJson, setRedTeamProbeJson] = useState<string | null>(null);
+  const [redTeamAudit, setRedTeamAudit] = useState<RedTeamAuditResponse | null>(null);
   const [isProbingApi, setIsProbingApi] = useState<boolean>(false);
   const [isProbingRedTeam, setIsProbingRedTeam] = useState<boolean>(false);
+  const [isRunningAudit, setIsRunningAudit] = useState<boolean>(false);
 
   const capabilities = useMemo(() => getRbacCapabilities(role), [role]);
   const pendingCount = useMemo(
@@ -326,6 +344,42 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
     } finally {
       setIsProbingRedTeam(false);
     }
+  };
+
+  const handleRunFullRedTeamAudit = async () => {
+    setIsRunningAudit(true);
+    try {
+      const response = await fetch('/api/v1/specs/redteam-audit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-org-id': 'org-dz-agtech-001',
+          'x-user-role': role,
+        },
+        body: JSON.stringify({}),
+      });
+      if (response.ok) {
+        const result = (await response.json()) as RedTeamAuditResponse;
+        setRedTeamAudit(result);
+      }
+    } finally {
+      setIsRunningAudit(false);
+    }
+  };
+
+  const handleExportAuditReport = () => {
+    if (!redTeamAudit) return;
+    const blob = new Blob([JSON.stringify(redTeamAudit, null, 2)], {
+      type: 'application/json;charset=utf-8',
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'soldynbamics-redteam-audit.json';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   const locale = language === 'fr' ? 'fr-FR' : language === 'ar' ? 'ar-DZ' : 'en-US';
@@ -939,6 +993,114 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                     </ul>
                   </div>
                 ))}
+              </div>
+            </section>
+
+            {/* 10-Point Red Team Security Audit Checklist */}
+            <section
+              className="rounded-xl border border-[#D7DFD1] bg-white p-6 space-y-5"
+              data-testid="redteam-checklist-section"
+            >
+              <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[#ECEFE8]">
+                <div className="max-w-2xl space-y-1">
+                  <div className="flex items-center gap-2">
+                    <ShieldCheck className="w-5 h-5 text-[#1E5B3C]" />
+                    <h2 className="text-base font-display font-bold text-[#16211B]">
+                      {t.command.workspace.redTeamAudit.title}
+                    </h2>
+                  </div>
+                  <p className="text-xs text-[#4E5D53]">
+                    {t.command.workspace.redTeamAudit.subtitle}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {redTeamAudit && (
+                    <span
+                      data-testid="redteam-audit-score"
+                      className="px-3 py-1.5 rounded-md bg-[#ECF0E8] text-[#163C29] text-xs font-mono font-bold tabular-nums"
+                    >
+                      {redTeamAudit.passedCount}/{redTeamAudit.totalChecks} ·{' '}
+                      {t.command.workspace.redTeamAudit.statusPassed}
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    data-testid="run-redteam-audit-btn"
+                    disabled={isRunningAudit}
+                    onClick={handleRunFullRedTeamAudit}
+                    className="px-4 py-2 rounded-lg bg-[#163C29] hover:bg-[#1E5B3C] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    {t.command.workspace.redTeamAudit.runAuditBtn}
+                  </button>
+                  {redTeamAudit && (
+                    <button
+                      type="button"
+                      data-testid="export-redteam-audit-btn"
+                      onClick={handleExportAuditReport}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#C7D2C0] bg-white hover:bg-[#F6F7F4] text-[#16211B] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>{t.command.workspace.redTeamAudit.exportAuditBtn}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                {(
+                  ['multi_tenancy', 'iot_mqtt_hw', 'gis_offline_sync'] as const
+                ).map((categoryKey) => {
+                  const categoryItems = t.command.workspace.redTeamAudit.items.filter(
+                    (item) => item.category === categoryKey,
+                  );
+                  return (
+                    <div
+                      key={categoryKey}
+                      className="rounded-lg border border-[#ECEFE8] bg-[#F6F7F4] p-4 space-y-3"
+                    >
+                      <h3 className="text-xs font-display font-bold text-[#163C29]">
+                        {t.command.workspace.redTeamAudit.categories[categoryKey]}
+                      </h3>
+                      <ul className="space-y-2.5">
+                        {categoryItems.map((item) => {
+                          const liveCheck = redTeamAudit?.checks.find((c) => c.id === item.id);
+                          return (
+                            <li
+                              key={item.id}
+                              data-testid={`audit-item-${item.id}`}
+                              className="rounded-md bg-white border border-[#E4E9DF] p-2.5 space-y-1.5"
+                            >
+                              <div className="flex items-start justify-between gap-2">
+                                <span className="text-xs text-[#16211B] leading-snug">
+                                  {item.title}
+                                </span>
+                                <span className="shrink-0 mt-0.5">
+                                  {liveCheck?.passed ? (
+                                    <CheckCircle2
+                                      aria-label={t.command.workspace.redTeamAudit.statusPassed}
+                                      className="w-4 h-4 text-[#1E5B3C]"
+                                    />
+                                  ) : (
+                                    <span className="inline-block w-3.5 h-3.5 rounded-sm border border-[#95A499]" />
+                                  )}
+                                </span>
+                              </div>
+                              {liveCheck && (
+                                <p
+                                  dir="ltr"
+                                  className="text-[11px] font-mono text-[#1E5B3C] bg-[#ECF0E8] px-2 py-1 rounded"
+                                >
+                                  {liveCheck.guardCode} · {liveCheck.evidence}
+                                </p>
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  );
+                })}
               </div>
             </section>
 
