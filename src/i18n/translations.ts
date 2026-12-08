@@ -230,6 +230,12 @@ export interface TranslationBundle {
       liveCheckBtn: string;
       liveCheckLoading: string;
       syncBatchConfirmed: string;
+      monorepoTitle: string;
+      monorepoSubtitle: string;
+      openApiTitle: string;
+      openApiSubtitle: string;
+      downloadOpenApiBtn: string;
+      redTeamBtn: string;
     };
   };
   footer: {
@@ -582,6 +588,12 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         liveCheckBtn: 'Run Live API Check',
         liveCheckLoading: 'Querying /api/v1/*',
         syncBatchConfirmed: 'Offline batch committed to /api/v1/sync/batch',
+        monorepoTitle: 'Monorepo Workspace Structure (soldsynamics-agtech/)',
+        monorepoSubtitle: 'Modular separation across client apps, core/GIS/MQTT microservices, firmware, shared packages, and Red Team harnesses.',
+        openApiTitle: 'OpenAPI 3.1 Specification & Red Team Contract Probe',
+        openApiSubtitle: 'Canonical openapi.yaml for TypeScript codegen plus live validation checks for GeoJSON limits, max_duration_sec, and idempotency_key replay.',
+        downloadOpenApiBtn: 'Download openapi.yaml',
+        redTeamBtn: 'Run Security & Contract Probe',
       },
     },
     footer: {
@@ -932,6 +944,12 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         liveCheckBtn: 'Tester l’API en Direct',
         liveCheckLoading: 'Requête /api/v1/*',
         syncBatchConfirmed: 'Lot hors ligne synchronisé via /api/v1/sync/batch',
+        monorepoTitle: 'Structure Monorepo Unifiée (soldsynamics-agtech/)',
+        monorepoSubtitle: 'Séparation modulaire entre applications, microservices SIG/MQTT, firmware embarqué, contrats partagés et tests Red Team.',
+        openApiTitle: 'Spécification OpenAPI 3.1 & Test Red Team',
+        openApiSubtitle: 'Contrat openapi.yaml pour génération TypeScript et vérification en direct des limites GeoJSON, max_duration_sec et idempotency_key.',
+        downloadOpenApiBtn: 'Télécharger openapi.yaml',
+        redTeamBtn: 'Lancer Vérification Contrat & Sécurité',
       },
     },
     footer: {
@@ -1282,6 +1300,12 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         liveCheckBtn: 'تشغيل فحص API المباشر',
         liveCheckLoading: 'جاري الاستعلام...',
         syncBatchConfirmed: 'تمت مزامنة الدفعة بنجاح عبر /api/v1/sync/batch',
+        monorepoTitle: 'بنية المستودع الموحد (soldsynamics-agtech/)',
+        monorepoSubtitle: 'فصل معياري بين تطبيقات الويب والميدان، خدمات GIS و MQTT، البرمجيات المدمجة، العقود المشتركة، واختبارات الاختراق.',
+        openApiTitle: 'مواصفات OpenAPI 3.1 وفحص الأمان والتعاقد',
+        openApiSubtitle: 'ملف openapi.yaml المرجعي لتوليد أنواع TypeScript مع فحص مباشر لحدود GeoJSON ومهلة max_duration_sec ومنع التكرار.',
+        downloadOpenApiBtn: 'تنزيل openapi.yaml',
+        redTeamBtn: 'تشغيل فحص الأمان والعقود',
       },
     },
     footer: {

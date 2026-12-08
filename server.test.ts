@@ -201,3 +201,150 @@ test('POST /sync/batch deduplicates replays via Idempotency-Key', async () => {
   assert.equal(replayData.idempotent_replay, true);
   assert.equal(replayData.flushedCount, 1);
 });
+
+test('OpenAPI 3.1 contracts: GET /openapi.yaml, SavingsEstimateRequest, and QuoteRequestCreate', async () => {
+  const yamlRes = await fetch(`${baseUrl}/openapi.yaml`);
+  assert.equal(yamlRes.status, 200);
+  const yamlText = await yamlRes.text();
+  assert.ok(yamlText.includes('openapi: 3.1.0'));
+
+  const estRes = await fetch(`${baseUrl}/public/calculator/estimate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      area_hectares: 25.0,
+      crop_type: 'olive',
+      season: 'spring',
+      current_overlap_pct: 14.0,
+    }),
+  });
+  assert.equal(estRes.status, 200);
+  const estBody = await estRes.json();
+  assert.ok(estBody.water_savings_pct > 0);
+  assert.ok(estBody.input_savings_pct > 0);
+  assert.ok(estBody.estimated_time_saved_hours > 0);
+
+  const quoteRes = await fetch(`${baseUrl}/public/quotes`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      full_name: 'تعاونية بني هارون',
+      contact: '+213550000000',
+      region: 'ميلة - بني هارون',
+      crop_type: 'olive',
+      area_hectares: 42.5,
+      season: 'summer',
+      primary_challenge: 'ترشيد الري وتنظيم المسارات على المنحدرات',
+    }),
+  });
+  assert.equal(quoteRes.status, 201);
+  const quoteBody = await quoteRes.json();
+  assert.ok(typeof quoteBody.quote_id === 'string' && quoteBody.quote_id.length > 10);
+  assert.equal(quoteBody.status, 'new');
+});
+
+test('Red Team checks: GeoJSON MultiPolygon validation, vertex cap, max_duration_sec, and per-op idempotency_key', async () => {
+  // 1. Oversized GeoJSON boundary (>2000 vertices) must be rejected with 400 INVALID_GEOJSON
+  const heavyRing = Array.from({ length: 2050 }, (_, i) => [6.2 + i * 0.00001, 36.4]);
+  const heavyParcelRes = await fetch(`${baseUrl}/parcels`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-user-role': 'owner' },
+    body: JSON.stringify({
+      farm_id: 'farm-mila-01',
+      name: 'Oversized Parcel Attack',
+      crop_type: 'olive',
+      boundary_geojson: { type: 'Polygon', coordinates: [heavyRing] },
+    }),
+  });
+  assert.equal(heavyParcelRes.status, 400);
+  const heavyErr = await heavyParcelRes.json();
+  assert.equal(heavyErr.code, 'INVALID_GEOJSON');
+
+  // 2. Valid MultiPolygon GeoJSON succeeds
+  const validParcelRes = await fetch(`${baseUrl}/parcels`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-user-role': 'agronomist' },
+    body: JSON.stringify({
+      farm_id: 'farm-mila-01',
+      name: 'Mila South Grove',
+      crop_type: 'olive',
+      boundary_geojson: {
+        type: 'MultiPolygon',
+        coordinates: [
+          [[[6.25, 36.44], [6.27, 36.44], [6.27, 36.46], [6.25, 36.46], [6.25, 36.44]]],
+        ],
+      },
+    }),
+  });
+  assert.equal(validParcelRes.status, 201);
+
+  // 3. Device command max_duration_sec (>14400) rejected, operator VALVE_SCHEDULE blocked (403)
+  const badMaxDur = await fetch(`${baseUrl}/devices/VALVE-MILA-02/commands`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-user-role': 'owner' },
+    body: JSON.stringify({
+      command_type: 'VALVE_SCHEDULE',
+      max_duration_sec: 20000,
+      payload: { zone: 'Z-01' },
+    }),
+  });
+  assert.equal(badMaxDur.status, 400);
+
+  const operatorValve = await fetch(`${baseUrl}/devices/VALVE-MILA-02/commands`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-user-role': 'operator' },
+    body: JSON.stringify({
+      command_type: 'VALVE_SCHEDULE',
+      max_duration_sec: 1800,
+      payload: { zone: 'Z-01' },
+    }),
+  });
+  assert.equal(operatorValve.status, 403);
+
+  // 4. OpenAPI BatchSyncRequest per-operation idempotency_key prevents replay
+  const batchPayload = {
+    client_device_id: 'android-field-01',
+    operations: [
+      {
+        idempotency_key: '11111111-2222-4333-8444-555555555555',
+        entity_type: 'field_operation',
+        action: 'create',
+        payload: { water_m3: 14.5 },
+        recorded_at: '2026-12-08T12:00:00.000Z',
+      },
+    ],
+  };
+  const sync1 = await fetch(`${baseUrl}/sync/batch`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-user-role': 'operator' },
+    body: JSON.stringify(batchPayload),
+  });
+  assert.equal(sync1.status, 200);
+  const sync1Body = await sync1.json();
+  assert.equal(sync1Body.appliedCount, 1);
+  assert.equal(sync1Body.replayedCount, 0);
+
+  const sync2 = await fetch(`${baseUrl}/sync/batch`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-user-role': 'operator' },
+    body: JSON.stringify(batchPayload),
+  });
+  assert.equal(sync2.status, 200);
+  const sync2Body = await sync2.json();
+  assert.equal(sync2Body.appliedCount, 0);
+  assert.equal(sync2Body.replayedCount, 1);
+  assert.equal(sync2Body.results[0].status, 'replayed');
+
+  // 5. Contract probe endpoint verifies all three guards cleanly in-process
+  const probeRes = await fetch(`${baseUrl}/specs/contract-probe`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({}),
+  });
+  assert.equal(probeRes.status, 200);
+  const probeBody = await probeRes.json();
+  assert.equal(probeBody.max_duration_sec_guard.code, 'VALIDATION_ERROR');
+  assert.equal(probeBody.heavy_geojson_guard.code, 'INVALID_GEOJSON');
+  assert.equal(probeBody.idempotency_replay_guard.first_call.status, 'applied');
+  assert.equal(probeBody.idempotency_replay_guard.second_call.status, 'replayed');
+});

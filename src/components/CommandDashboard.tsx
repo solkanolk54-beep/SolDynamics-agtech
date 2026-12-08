@@ -1,6 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Database,
+  Download,
+  FileCode2,
+  FolderTree,
   Lock,
   Play,
   Pause,
@@ -36,10 +39,20 @@ interface CommandDashboardProps {
 
 type WorkspaceMode = 'live' | 'specs';
 
+interface MonorepoGroup {
+  name: string;
+  items: Array<{ path: string; purpose: string }>;
+}
+
 interface ArchitectureSpecPayload {
   platform: string;
   mqttTopics: string[];
   restEndpoints: Array<{ method: string; path: string; auth: string }>;
+  monorepoStructure?: {
+    root: string;
+    groups: MonorepoGroup[];
+  };
+  openApiYaml?: string;
   sqlSchema: string;
   recentCommandAuditCount: number;
 }
@@ -79,7 +92,9 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
   // Architecture / MQTT / PostGIS Spec Inspector state
   const [archSpec, setArchSpec] = useState<ArchitectureSpecPayload | null>(null);
   const [liveProbeJson, setLiveProbeJson] = useState<string | null>(null);
+  const [redTeamProbeJson, setRedTeamProbeJson] = useState<string | null>(null);
   const [isProbingApi, setIsProbingApi] = useState<boolean>(false);
+  const [isProbingRedTeam, setIsProbingRedTeam] = useState<boolean>(false);
 
   const capabilities = useMemo(() => getRbacCapabilities(role), [role]);
   const pendingCount = useMemo(
@@ -276,6 +291,40 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
       setLiveProbeJson(JSON.stringify({ error: String(err) }, null, 2));
     } finally {
       setIsProbingApi(false);
+    }
+  };
+
+  const handleDownloadOpenApi = () => {
+    if (!archSpec?.openApiYaml) return;
+    const blob = new Blob([archSpec.openApiYaml], { type: 'text/yaml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'openapi.yaml';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const handleRunRedTeamProbe = async () => {
+    setIsProbingRedTeam(true);
+    try {
+      const response = await fetch('/api/v1/specs/contract-probe', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-org-id': 'org-dz-agtech-001',
+          'x-user-role': role,
+        },
+        body: JSON.stringify({}),
+      });
+      const probeResult = await response.json();
+      setRedTeamProbeJson(JSON.stringify(probeResult, null, 2));
+    } catch (err) {
+      setRedTeamProbeJson(JSON.stringify({ error: String(err) }, null, 2));
+    } finally {
+      setIsProbingRedTeam(false);
     }
   };
 
@@ -859,6 +908,92 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                 </div>
               </section>
             </div>
+
+            {/* Monorepo Workspace Architecture */}
+            <section className="rounded-xl border border-[#D7DFD1] bg-white p-6 space-y-4">
+              <div className="flex items-center gap-2">
+                <FolderTree className="w-5 h-5 text-[#1E5B3C]" />
+                <h2 className="text-base font-display font-bold text-[#16211B]">
+                  {t.command.workspace.monorepoTitle}
+                </h2>
+              </div>
+              <p className="text-xs text-[#4E5D53]">{t.command.workspace.monorepoSubtitle}</p>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {(archSpec?.monorepoStructure?.groups ?? []).map((group) => (
+                  <div
+                    key={group.name}
+                    className="rounded-lg border border-[#ECEFE8] bg-[#F6F7F4] p-4 space-y-2.5"
+                  >
+                    <h3 dir="ltr" className="text-xs font-mono font-bold text-[#163C29]">
+                      {group.name}
+                    </h3>
+                    <ul className="space-y-2">
+                      {group.items.map((item) => (
+                        <li key={item.path} className="text-xs leading-snug">
+                          <span dir="ltr" className="block font-mono font-semibold text-[#16211B]">
+                            {item.path}
+                          </span>
+                          <span className="text-[#4E5D53]">{item.purpose}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* OpenAPI 3.1 Specification & Red Team Contract Probe */}
+            <section className="rounded-xl border border-[#D7DFD1] bg-white p-6 space-y-4">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div className="max-w-2xl space-y-1">
+                  <div className="flex items-center gap-2">
+                    <FileCode2 className="w-5 h-5 text-[#1E5B3C]" />
+                    <h2 className="text-base font-display font-bold text-[#16211B]">
+                      {t.command.workspace.openApiTitle}
+                    </h2>
+                  </div>
+                  <p className="text-xs text-[#4E5D53]">{t.command.workspace.openApiSubtitle}</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    data-testid="run-redteam-probe"
+                    disabled={isProbingRedTeam}
+                    onClick={handleRunRedTeamProbe}
+                    className="px-4 py-2 rounded-lg bg-[#163C29] hover:bg-[#1E5B3C] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    {t.command.workspace.redTeamBtn}
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="download-openapi-btn"
+                    disabled={!archSpec?.openApiYaml}
+                    onClick={handleDownloadOpenApi}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#C7D2C0] bg-white hover:bg-[#F6F7F4] text-[#16211B] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>{t.command.workspace.downloadOpenApiBtn}</span>
+                  </button>
+                </div>
+              </div>
+
+              {redTeamProbeJson && (
+                <pre
+                  data-testid="redteam-probe-output"
+                  dir="ltr"
+                  className="p-3.5 rounded-lg bg-[#121D17] text-[#F3C669] font-mono text-xs overflow-x-auto"
+                >
+                  {redTeamProbeJson}
+                </pre>
+              )}
+
+              <pre
+                dir="ltr"
+                className="p-4 rounded-xl bg-[#121D17] text-[#A7F3D0] font-mono text-xs overflow-auto max-h-[360px] leading-relaxed"
+              >
+                {archSpec?.openApiYaml || '# Loading openapi/openapi.yaml ...'}
+              </pre>
+            </section>
 
             {/* PostgreSQL + PostGIS + RLS Schema Viewer */}
             <section className="rounded-xl border border-[#D7DFD1] bg-white p-6 space-y-3">

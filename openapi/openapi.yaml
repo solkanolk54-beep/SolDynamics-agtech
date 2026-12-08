@@ -1,0 +1,387 @@
+openapi: 3.1.0
+info:
+  title: SolDynbamics agtech Platform API
+  version: 1.0.0
+  description: >
+    واجهة برمجة التطبيقات لمنظومة SolDynbamics agtech لإدارة القطع الجغرافية،
+    خطوط التوجيه، المزامنة الميدانية، وحساسات/أجهزة الزراعة الدقيقة.
+
+servers:
+  - url: /api/v1
+    description: الخادم المحلي / بيئة التشغيل الحالية
+  - url: https://api.soldsynamics.agtech/v1
+    description: الإنتاج (Production)
+  - url: https://staging-api.soldsynamics.agtech/v1
+    description: الاختبار والمرحلة التجريبية (Staging)
+
+tags:
+  - name: Public
+    description: حاسبة التوفير وطلبات التشخيص وعروض الأسعار
+  - name: Parcels & Guidance
+    description: إدارة القطع الأرضية والحدود المكانية وخطوط التوجيه AB
+  - name: Field Sync & Devices
+    description: المزامنة بعد العمل دون اتصال والتحكم بالأجهزة
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          example: VALIDATION_ERROR
+        message:
+          type: string
+          example: المدخلات غير مكتملة أو غير صالحة
+        details:
+          type: array
+          items:
+            type: string
+
+    SavingsEstimateRequest:
+      type: object
+      required: [area_hectares, crop_type, season]
+      properties:
+        area_hectares:
+          type: number
+          format: float
+          minimum: 0.1
+          example: 25.0
+        crop_type:
+          type: string
+          enum: [olive, wheat, potato, orchard, greenhouse, other]
+          example: olive
+        season:
+          type: string
+          enum: [spring, summer, autumn, winter]
+          example: spring
+        current_overlap_pct:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 100
+          example: 14.0
+
+    SavingsEstimateResponse:
+      type: object
+      required: [water_savings_pct, input_savings_pct, estimated_time_saved_hours]
+      properties:
+        water_savings_pct:
+          type: number
+          format: float
+          example: 22.5
+        input_savings_pct:
+          type: number
+          format: float
+          example: 15.0
+        estimated_time_saved_hours:
+          type: number
+          format: float
+          example: 38.0
+        notes:
+          type: string
+          example: تقدير مبدئي يعتمد على دقة التوجيه وتقليل التداخل والهدر الموسمي.
+
+    QuoteRequestCreate:
+      type: object
+      required: [full_name, contact, region, crop_type, area_hectares, primary_challenge]
+      properties:
+        full_name:
+          type: string
+          minLength: 2
+          maxLength: 140
+        contact:
+          type: string
+          description: رقم هاتف أو بريد إلكتروني للتواصل
+          example: "+213550000000"
+        region:
+          type: string
+          example: "ميلة - بني هارون"
+        crop_type:
+          type: string
+          example: olive
+        area_hectares:
+          type: number
+          minimum: 0.1
+        season:
+          type: string
+          enum: [spring, summer, autumn, winter]
+        primary_challenge:
+          type: string
+          minLength: 5
+          example: ترشيد الري وتنظيم المسارات على المنحدرات
+
+    Parcel:
+      type: object
+      required: [id, farm_id, name, crop_type, area_hectares, boundary_geojson]
+      properties:
+        id:
+          type: string
+          format: uuid
+        farm_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: القطعة الشمالية - زيتون
+        crop_type:
+          type: string
+          example: olive
+        area_hectares:
+          type: number
+          format: float
+          example: 12.45
+        boundary_geojson:
+          type: object
+          description: كائن GeoJSON صالح من نوع Polygon أو MultiPolygon
+        updated_at:
+          type: string
+          format: date-time
+
+    ParcelCreate:
+      type: object
+      required: [farm_id, name, crop_type, boundary_geojson]
+      properties:
+        farm_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        crop_type:
+          type: string
+        boundary_geojson:
+          type: object
+
+    GuidanceLineCreate:
+      type: object
+      required: [name, line_type, swath_width_m, coordinates]
+      properties:
+        name:
+          type: string
+          example: خط AB الرئيسي 01
+        line_type:
+          type: string
+          enum: [AB, A_PLUS, CONTOUR, CURVE]
+        swath_width_m:
+          type: number
+          minimum: 0.2
+          example: 4.5
+        coordinates:
+          type: array
+          minItems: 2
+          items:
+            type: array
+            minItems: 2
+            maxItems: 3
+            items:
+              type: number
+            example: [6.264, 36.450]
+
+    BatchSyncRequest:
+      type: object
+      required: [client_device_id, operations]
+      properties:
+        client_device_id:
+          type: string
+          example: "android-field-01"
+        operations:
+          type: array
+          items:
+            type: object
+            required: [idempotency_key, entity_type, action, payload, recorded_at]
+            properties:
+              idempotency_key:
+                type: string
+                format: uuid
+              entity_type:
+                type: string
+                enum: [parcel, guidance_line, field_operation, telemetry_batch]
+              action:
+                type: string
+                enum: [create, update, append]
+              payload:
+                type: object
+              recorded_at:
+                type: string
+                format: date-time
+
+    DeviceCommandRequest:
+      type: object
+      required: [command_type, payload]
+      properties:
+        command_type:
+          type: string
+          enum: [SYNC_GUIDANCE, VALVE_SCHEDULE, REQUEST_DIAGNOSTICS]
+        max_duration_sec:
+          type: integer
+          minimum: 1
+          maximum: 14400
+          description: حد أمان زمني أقصى لتشغيل الصمامات أو العمليات التلقائية
+          example: 1800
+        payload:
+          type: object
+
+paths:
+  /public/calculator/estimate:
+    post:
+      tags: [Public]
+      summary: تقدير التوفير في المياه والمدخلات والوقت
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SavingsEstimateRequest"
+      responses:
+        "200":
+          description: تم حساب التقدير بنجاح
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SavingsEstimateResponse"
+        "400":
+          description: بيانات غير صالحة
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /public/quotes:
+    post:
+      tags: [Public]
+      summary: إرسال طلب تشخيص ميداني أو عرض سعر
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuoteRequestCreate"
+      responses:
+        "201":
+          description: تم استلام الطلب بنجاح
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  quote_id:
+                    type: string
+                    format: uuid
+                  status:
+                    type: string
+                    example: new
+        "400":
+          description: خطأ في التحقق من المدخلات
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /parcels:
+    get:
+      tags: [Parcels & Guidance]
+      summary: جلب قائمة القطع الأرضية للمؤسسة الحالية
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: query
+          name: farm_id
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: قائمة القطع الأرضية
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Parcel"
+    post:
+      tags: [Parcels & Guidance]
+      summary: إنشاء قطعة أرضية جديدة والتحقق من صحة حدودها المكانية
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ParcelCreate"
+      responses:
+        "201":
+          description: تم إنشاء القطعة
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Parcel"
+
+  /parcels/{parcelId}/guidance-lines:
+    post:
+      tags: [Parcels & Guidance]
+      summary: إضافة خط توجيه جديد للقطعة
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: parcelId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GuidanceLineCreate"
+      responses:
+        "201":
+          description: تم حفظ خط التوجيه
+
+  /sync/batch:
+    post:
+      tags: [Field Sync & Devices]
+      summary: مزامنة العمليات المجمّعة من التطبيق الميداني بعد عودة الاتصال
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BatchSyncRequest"
+      responses:
+        "200":
+          description: نتيجة معالجة كل عملية مع ضمان عدم التكرار عبر idempotency_key
+
+  /devices/{deviceId}/commands:
+    post:
+      tags: [Field Sync & Devices]
+      summary: إرسال أمر تحكم أو مزامنة إلى جهاز ميداني
+      security:
+        - BearerAuth: []
+      parameters:
+        - in: path
+          name: deviceId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DeviceCommandRequest"
+      responses:
+        "202":
+          description: تم قبول الأمر وجدولة إرساله عبر MQTT
