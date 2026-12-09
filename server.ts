@@ -49,7 +49,7 @@ const VALID_SYNC_ACTIONS = new Set(['create', 'update', 'append']);
 const MAX_GEOJSON_VERTICES = 2000;
 
 const MONOREPO_STRUCTURE = {
-  root: 'soldsynamics-agtech/',
+  root: 'soldynamics-agtech/',
   groups: [
     {
       name: 'apps/',
@@ -358,7 +358,7 @@ const orgUsers = new Map<
         id: 'usr-owner-01',
         organization_id: DEFAULT_ORG_ID,
         full_name: 'Karim Benali',
-        email: 'owner@soldsynamics.agtech',
+        email: 'owner@soldynamics.agtech',
         role: 'owner',
       },
     ],
@@ -398,7 +398,7 @@ export function createApiRouter() {
   api.get('/health', (_req, res) => {
     res.json({
       status: 'ok',
-      service: 'SolDynbamics agtech API v1',
+      service: 'SolDynamics API v1',
       timestamp: new Date().toISOString(),
     });
   });
@@ -901,7 +901,7 @@ export function createApiRouter() {
       commandNonceRegistry.add(scopedNonce);
     }
 
-    const mqttTopic = `soldynbamics/${orgId}/devices/${deviceSerial}/cmd/${normalizedCmd}`;
+    const mqttTopic = `soldynamics/${orgId}/devices/${deviceSerial}/cmd/${normalizedCmd}`;
     const entry = {
       id: `CMD-${crypto.randomBytes(4).toString('hex').toUpperCase()}`,
       orgId,
@@ -1167,15 +1167,15 @@ export function createApiRouter() {
     const sqlSchema = fs.existsSync(schemaPath) ? fs.readFileSync(schemaPath, 'utf8') : '';
     const openApiYaml = fs.existsSync(openApiPath) ? fs.readFileSync(openApiPath, 'utf8') : '';
     res.json({
-      platform: 'SolDynbamics agtech',
+      platform: 'SolDynamics',
       mqttTopics: [
-        'soldynbamics/{org_id}/devices/{device_serial}/telemetry/gnss',
-        'soldynbamics/{org_id}/devices/{device_serial}/telemetry/soil',
-        'soldynbamics/{org_id}/devices/{device_serial}/telemetry/fleet',
-        'soldynbamics/{org_id}/devices/{device_serial}/cmd/valve',
-        'soldynbamics/{org_id}/devices/{device_serial}/cmd/guidance_sync',
-        'soldynbamics/{org_id}/devices/{device_serial}/cmd/ota',
-        'soldynbamics/{org_id}/devices/{device_serial}/status',
+        'soldynamics/{org_id}/devices/{device_serial}/telemetry/gnss',
+        'soldynamics/{org_id}/devices/{device_serial}/telemetry/soil',
+        'soldynamics/{org_id}/devices/{device_serial}/telemetry/fleet',
+        'soldynamics/{org_id}/devices/{device_serial}/cmd/valve',
+        'soldynamics/{org_id}/devices/{device_serial}/cmd/guidance_sync',
+        'soldynamics/{org_id}/devices/{device_serial}/cmd/ota',
+        'soldynamics/{org_id}/devices/{device_serial}/status',
       ],
       restEndpoints: [
         { method: 'POST', path: '/api/v1/public/calculator/estimate', auth: 'Rate-Limited Public' },
@@ -1279,13 +1279,13 @@ export function createApiRouter() {
     const mqttCrossOrg = evaluateMqttAcl({
       deviceOrgId: orgId,
       deviceSerial: 'RTK-MILA-01',
-      topic: 'soldynbamics/org-foreign-999/devices/RTK-MILA-01/telemetry/gnss',
+      topic: 'soldynamics/org-foreign-999/devices/RTK-MILA-01/telemetry/gnss',
       action: 'publish',
     });
     const mqttCmdPub = evaluateMqttAcl({
       deviceOrgId: orgId,
       deviceSerial: 'VALVE-MILA-02',
-      topic: `soldynbamics/${orgId}/devices/VALVE-MILA-02/cmd/valve`,
+      topic: `soldynamics/${orgId}/devices/VALVE-MILA-02/cmd/valve`,
       action: 'publish',
     });
     const mqttAclPassed = !mqttCrossOrg.allowed && !mqttCmdPub.allowed;
@@ -1441,7 +1441,7 @@ async function startServer() {
 
   const port = Number(process.env.PORT || 3000);
   app.listen(port, '0.0.0.0', () => {
-    console.log(`SolDynbamics agtech server listening on http://0.0.0.0:${port}`);
+    console.log(`SolDynamics server listening on http://0.0.0.0:${port}`);
   });
 }
 

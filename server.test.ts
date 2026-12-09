@@ -153,7 +153,7 @@ test('POST /devices/:id/commands enforces RBAC and failsafe timeout bounds', asy
   const cmdData = await okRes.json();
   assert.equal(
     cmdData.command.mqttTopic,
-    'soldynbamics/org-dz-agtech-001/devices/RTK-MILA-01/cmd/guidance_sync',
+    'soldynamics/org-dz-agtech-001/devices/RTK-MILA-01/cmd/guidance_sync',
   );
 });
 

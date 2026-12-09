@@ -51,9 +51,9 @@ export function evaluateMqttAcl(input: MqttAclCheckInput): MqttAclCheckResult {
   }
 
   const segments = topic.split('/');
-  // Expected: soldynbamics/{orgId}/devices/{deviceSerial}/{channel...}
-  if (segments.length < 5 || segments[0] !== 'soldynbamics' || segments[2] !== 'devices') {
-    return { allowed: false, reason: 'Invalid topic namespace; expected soldynbamics/{org_id}/devices/{serial}/*' };
+  // Expected: soldynamics/{orgId}/devices/{deviceSerial}/{channel...}
+  if (segments.length < 5 || segments[0] !== 'soldynamics' || segments[2] !== 'devices') {
+    return { allowed: false, reason: 'Invalid topic namespace; expected soldynamics/{org_id}/devices/{serial}/*' };
   }
 
   const topicOrg = segments[1];

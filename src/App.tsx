@@ -17,9 +17,9 @@ import {
   FieldObservationPacket,
 } from './utils/agtechCalculations';
 
-const DIAGNOSTICS_STORAGE_KEY = 'soldsynamics_saved_diagnostics_v1';
-const PACKETS_STORAGE_KEY = 'soldsynamics_field_packets_v1';
-const PREFS_STORAGE_KEY = 'soldsynamics_prefs_v1';
+const DIAGNOSTICS_STORAGE_KEY = 'soldynamics_saved_diagnostics_v1';
+const PACKETS_STORAGE_KEY = 'soldynamics_field_packets_v1';
+const PREFS_STORAGE_KEY = 'soldynamics_prefs_v1';
 
 function readInitialView(): AppView {
   if (typeof window === 'undefined') return 'showcase';

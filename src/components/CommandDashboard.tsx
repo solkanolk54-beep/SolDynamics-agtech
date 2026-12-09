@@ -229,7 +229,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `soldynbamics-${parcel.id}.geojson`;
+      link.download = `soldynamics-${parcel.id}.geojson`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -375,7 +375,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'soldynbamics-redteam-audit.json';
+    link.download = 'soldynamics-redteam-audit.json';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

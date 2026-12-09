@@ -14,7 +14,7 @@ test('MQTT ACL blocks cross-org, cross-device, wildcards, and device cmd publish
   const crossOrg = evaluateMqttAcl({
     deviceOrgId: 'org-a',
     deviceSerial: 'RTK-01',
-    topic: 'soldynbamics/org-b/devices/RTK-01/telemetry/gnss',
+    topic: 'soldynamics/org-b/devices/RTK-01/telemetry/gnss',
     action: 'publish',
   });
   assert.equal(crossOrg.allowed, false);
@@ -22,7 +22,7 @@ test('MQTT ACL blocks cross-org, cross-device, wildcards, and device cmd publish
   const wildcard = evaluateMqttAcl({
     deviceOrgId: 'org-a',
     deviceSerial: 'RTK-01',
-    topic: 'soldynbamics/org-a/devices/#',
+    topic: 'soldynamics/org-a/devices/#',
     action: 'subscribe',
   });
   assert.equal(wildcard.allowed, false);
@@ -30,7 +30,7 @@ test('MQTT ACL blocks cross-org, cross-device, wildcards, and device cmd publish
   const cmdPublish = evaluateMqttAcl({
     deviceOrgId: 'org-a',
     deviceSerial: 'VALVE-01',
-    topic: 'soldynbamics/org-a/devices/VALVE-01/cmd/valve',
+    topic: 'soldynamics/org-a/devices/VALVE-01/cmd/valve',
     action: 'publish',
   });
   assert.equal(cmdPublish.allowed, false);
@@ -38,7 +38,7 @@ test('MQTT ACL blocks cross-org, cross-device, wildcards, and device cmd publish
   const ownTelemetry = evaluateMqttAcl({
     deviceOrgId: 'org-a',
     deviceSerial: 'RTK-01',
-    topic: 'soldynbamics/org-a/devices/RTK-01/telemetry/gnss',
+    topic: 'soldynamics/org-a/devices/RTK-01/telemetry/gnss',
     action: 'publish',
   });
   assert.equal(ownTelemetry.allowed, true);
