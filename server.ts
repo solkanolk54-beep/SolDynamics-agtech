@@ -398,7 +398,7 @@ export function createApiRouter() {
   api.get('/health', (_req, res) => {
     res.json({
       status: 'ok',
-      service: 'SolDynamics API v1',
+      service: 'SolDynamics Agtech API v1',
       timestamp: new Date().toISOString(),
     });
   });
@@ -1167,7 +1167,7 @@ export function createApiRouter() {
     const sqlSchema = fs.existsSync(schemaPath) ? fs.readFileSync(schemaPath, 'utf8') : '';
     const openApiYaml = fs.existsSync(openApiPath) ? fs.readFileSync(openApiPath, 'utf8') : '';
     res.json({
-      platform: 'SolDynamics',
+      platform: 'SolDynamics Agtech',
       mqttTopics: [
         'soldynamics/{org_id}/devices/{device_serial}/telemetry/gnss',
         'soldynamics/{org_id}/devices/{device_serial}/telemetry/soil',
@@ -1441,7 +1441,7 @@ async function startServer() {
 
   const port = Number(process.env.PORT || 3000);
   app.listen(port, '0.0.0.0', () => {
-    console.log(`SolDynamics server listening on http://0.0.0.0:${port}`);
+    console.log(`SolDynamics Agtech server listening on http://0.0.0.0:${port}`);
   });
 }
 

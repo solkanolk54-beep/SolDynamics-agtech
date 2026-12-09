@@ -267,7 +267,7 @@ export const ShowcasePortal: React.FC<ShowcasePortalProps> = ({
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center p-8 text-white bg-gradient-to-br from-[#0F3D2E] to-[#0F172A]">
-                  <span className="font-display text-xl font-semibold">SolDynamics GNSS RTK</span>
+                  <span className="font-display text-xl font-semibold">SolDynamics Agtech GNSS RTK</span>
                   <span className="text-sm text-[#E2E8F0] mt-1">1.8 cm Autonomous Field Guidance</span>
                 </div>
               )}

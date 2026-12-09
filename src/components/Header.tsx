@@ -37,7 +37,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#E2E8F0]">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 lg:gap-8">
+      <div className="max-w-[1240px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 lg:gap-8">
         {/* Zone 1: Single text element wordmark */}
         <button
           type="button"
@@ -45,7 +45,7 @@ export const Header: React.FC<HeaderProps> = ({
             onSwitchView('showcase');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="text-base sm:text-xl font-display font-bold tracking-tight text-[#0F3D2E] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B7A4B]"
+          className="text-[15px] sm:text-xl font-display font-bold tracking-tight text-[#0F3D2E] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B7A4B]"
         >
           {t.brand}
         </button>
@@ -95,11 +95,11 @@ export const Header: React.FC<HeaderProps> = ({
         </nav>
 
         {/* Zone 3: 1 primary action + mobile drawer toggle */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={() => onSwitchView(activeView === 'showcase' ? 'command' : 'showcase')}
-            className="px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F3D2E] hover:bg-[#1B7A4B] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[44px]"
+            className="px-2.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F3D2E] hover:bg-[#1B7A4B] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[44px]"
           >
             {activeView === 'showcase' ? t.nav.ctaCommand : t.nav.ctaShowcase}
           </button>
@@ -108,7 +108,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="lg:hidden p-2 rounded-lg text-[#0F172A] hover:bg-[#EEF3F0] min-h-[48px] min-w-[48px] flex items-center justify-center cursor-pointer"
+            className="lg:hidden p-2 rounded-lg text-[#0F172A] hover:bg-[#EEF3F0] min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>

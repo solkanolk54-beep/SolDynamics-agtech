@@ -1,9 +1,9 @@
 openapi: 3.1.0
 info:
-  title: SolDynamics Platform API
+  title: SolDynamics Agtech Platform API
   version: 1.0.0
   description: >
-    واجهة برمجة التطبيقات لمنظومة SolDynamics لإدارة القطع الجغرافية،
+    واجهة برمجة التطبيقات لمنظومة SolDynamics Agtech لإدارة القطع الجغرافية،
     خطوط التوجيه، المزامنة الميدانية، وحساسات/أجهزة الزراعة الدقيقة.
 
 servers:

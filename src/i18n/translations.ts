@@ -327,7 +327,7 @@ export interface TranslationBundle {
 export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
   en: {
     dir: 'ltr',
-    brand: 'SolDynamics',
+    brand: 'SolDynamics Agtech',
     nav: {
       platform: 'Architecture',
       seasons: 'Seasons',
@@ -348,7 +348,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       regionNote: 'Mediterranean & North Africa Field Precision · PostGIS + GNSS RTK + Offline Edge-Sync',
       headline: 'Centimeter-accurate field operations from olive grove to grain plain.',
       subheadline:
-        'SolDynamics unifies GNSS RTK auto-steering hardware, multispectral NDVI satellite mapping, and solar IoT soil telemetry into one offline-resilient platform built for rural 3G/4G dead zones.',
+        'SolDynamics Agtech unifies GNSS RTK auto-steering hardware, multispectral NDVI satellite mapping, and solar IoT soil telemetry into one offline-resilient platform built for rural 3G/4G dead zones.',
       primaryCta: 'Launch Field Command',
       secondaryCta: 'Calculate Input Savings',
       requestQuoteCta: 'Request Diagnosis / Quote',
@@ -488,7 +488,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       exactHectaresInput: 'Exact Hectares',
       cropType: 'Primary Crop Profile',
       seasonType: 'Target Season',
-      modulesTitle: 'Active SolDynamics Modules',
+      modulesTitle: 'Active SolDynamics Agtech Modules',
       modules: {
         rtk: 'GNSS RTK Auto-Steering (1.8 cm)',
         vri: 'Variable-Rate Irrigation Valves',
@@ -603,7 +603,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
           'realtime-mqtt': 'Real-Time mTLS MQTT Stream + Local Ring Buffer',
         },
         bomNames: {
-          bom_rtk_rover: 'SolDynamics RTK Rover & CAN-Bus Auto-Steer Kit',
+          bom_rtk_rover: 'SolDynamics Agtech RTK Rover & CAN-Bus Auto-Steer Kit',
           bom_rtk_base: 'IP67 Static RTK Base Station (LoRa 900 MHz, 12 km radius)',
           bom_soil_probe: 'Solar 6-Depth Soil Moisture & EC Telemetry Probe',
           bom_vri_controller: 'ISOBUS / Solenoid Variable-Rate Valve Controller',
@@ -763,14 +763,14 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       },
     },
     footer: {
-      copyright: '© 2026 SolDynamics. Precision hardware, GIS intelligence, and sovereign field data.',
+      copyright: '© 2026 SolDynamics Agtech. Precision hardware, GIS intelligence, and sovereign field data.',
       standards: 'OGC GeoJSON · ISO 11783 ISOBUS · MQTT TLS 1.3 · PostgreSQL PostGIS RLS',
       backToTop: 'Top',
     },
   },
   fr: {
     dir: 'ltr',
-    brand: 'SolDynamics',
+    brand: 'SolDynamics Agtech',
     nav: {
       platform: 'Architecture',
       seasons: 'Saisons',
@@ -791,7 +791,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       regionNote: 'Précision Agricole Méditerranée & Afrique du Nord · PostGIS + GNSS RTK + Edge-Sync',
       headline: 'Opérations agricoles au centimètre près, de l’oliveraie aux grandes plaines.',
       subheadline:
-        'SolDynamics unifie le guidage automatique GNSS RTK, la cartographie multispectrale NDVI et la télémétrie IoT solaire dans une plateforme résiliente hors ligne conçue pour les zones rurales.',
+        'SolDynamics Agtech unifie le guidage automatique GNSS RTK, la cartographie multispectrale NDVI et la télémétrie IoT solaire dans une plateforme résiliente hors ligne conçue pour les zones rurales.',
       primaryCta: 'Ouvrir le Poste Terrain',
       secondaryCta: 'Calculer les Économies',
       requestQuoteCta: 'Demander un Diagnostic / Devis',
@@ -931,7 +931,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       exactHectaresInput: 'Surface exacte (ha)',
       cropType: 'Culture Principale',
       seasonType: 'Saison Cible',
-      modulesTitle: 'Modules SolDynamics Actifs',
+      modulesTitle: 'Modules SolDynamics Agtech Actifs',
       modules: {
         rtk: 'Autoguidage GNSS RTK (1,8 cm)',
         vri: 'Vannes Irrigation Débit Variable',
@@ -1046,7 +1046,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
           'realtime-mqtt': 'Flux MQTT mTLS Temps Réel + Tampon Local',
         },
         bomNames: {
-          bom_rtk_rover: 'Rover RTK SolDynamics & Kit Autoguidage CAN-Bus',
+          bom_rtk_rover: 'Rover RTK SolDynamics Agtech & Kit Autoguidage CAN-Bus',
           bom_rtk_base: 'Station de Base RTK IP67 (LoRa 900 MHz, portée 12 km)',
           bom_soil_probe: 'Sonde Solaire Humidité & Salinité EC (6 profondeurs)',
           bom_vri_controller: 'Contrôleur de Vanne Débit Variable ISOBUS',
@@ -1206,14 +1206,14 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       },
     },
     footer: {
-      copyright: '© 2026 SolDynamics. Matériel de précision, SIG et souveraineté des données agricoles.',
+      copyright: '© 2026 SolDynamics Agtech. Matériel de précision, SIG et souveraineté des données agricoles.',
       standards: 'OGC GeoJSON · ISO 11783 ISOBUS · MQTT TLS 1.3 · PostgreSQL PostGIS RLS',
       backToTop: 'Haut',
     },
   },
   ar: {
     dir: 'rtl',
-    brand: 'SolDynamics',
+    brand: 'SolDynamics Agtech',
     nav: {
       platform: 'البنية التقنية',
       seasons: 'المواسم',
@@ -1234,7 +1234,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       regionNote: 'الزراعة الدقيقة في شمال أفريقيا والمتوسط · PostGIS + GNSS RTK + مزامنة طرفية دون إنترنت',
       headline: 'عمليات زراعية بدقة السنتيمتر، من بساتين الزيتون إلى سهول الحبوب.',
       subheadline:
-        'تجمع منصة SolDynamics بين أجهزة التوجيه الآلي GNSS RTK، وخرائط الأقمار الصناعية متعددة الأطياف NDVI، ومجسات التربة الشمسية ضمن نظام يعمل بسلاسة حتى في المناطق الريفية المنقطعة عن الشبكة.',
+        'تجمع منصة SolDynamics Agtech بين أجهزة التوجيه الآلي GNSS RTK، وخرائط الأقمار الصناعية متعددة الأطياف NDVI، ومجسات التربة الشمسية ضمن نظام يعمل بسلاسة حتى في المناطق الريفية المنقطعة عن الشبكة.',
       primaryCta: 'تشغيل غرفة العمليات',
       secondaryCta: 'حساب توفير المدخلات',
       requestQuoteCta: 'طلب تشخيص وعرض سعر',
@@ -1649,7 +1649,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       },
     },
     footer: {
-      copyright: '© 2026 SolDynamics. عتاد الزراعة الدقيقة، الذكاء الجغرافي، وسيادة البيانات الزراعية.',
+      copyright: '© 2026 SolDynamics Agtech. عتاد الزراعة الدقيقة، الذكاء الجغرافي، وسيادة البيانات الزراعية.',
       standards: 'OGC GeoJSON · ISO 11783 ISOBUS · MQTT TLS 1.3 · PostgreSQL PostGIS RLS',
       backToTop: 'الأعلى',
     },

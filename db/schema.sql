@@ -1,4 +1,4 @@
--- SolDynamics — PostgreSQL + PostGIS Multi-Tenant Schema
+-- SolDynamics Agtech — PostgreSQL + PostGIS Multi-Tenant Schema
 -- Enforces Row-Level Security (RLS), 3D/Spatial GIST indexing, and Time-Series Partitioning
 
 CREATE EXTENSION IF NOT EXISTS postgis;
