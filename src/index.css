@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-forest: #163C29;
-  --color-emerald-leaf: #1E5B3C;
-  --color-harvest-gold: #C28E27;
-  --color-earth-slate: #16211B;
-  --color-warm-sand: #F6F7F4;
+  --color-forest: #0F3D2E;
+  --color-emerald-leaf: #1B7A4B;
+  --color-harvest-gold: #D9822B;
+  --color-earth-slate: #0F172A;
+  --color-warm-sand: #F7F9F8;
   --font-display: "Outfit", "Cairo", sans-serif;
   --font-sans: "Plus Jakarta Sans", "Cairo", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
@@ -15,6 +15,8 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    background-color: #F7F9F8;
+    color: #0F172A;
   }
 
   html[dir="rtl"] {
@@ -41,11 +43,24 @@
   text-wrap: balance;
 }
 
+.ag-card-lift {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ag-card-lift:hover {
+  transform: translateY(-2px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .ag-card-lift:hover {
+    transform: none;
   }
 }

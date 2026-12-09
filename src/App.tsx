@@ -133,7 +133,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F7F4] text-[#16211B]">
+    <div className="min-h-screen flex flex-col bg-[#F7F9F8] text-[#0F172A]">
       <Header
         t={t}
         activeView={activeView}
@@ -181,16 +181,16 @@ export default function App() {
       </div>
 
       {/* Quiet Footer */}
-      <footer className="border-t border-[#D7DFD1] bg-white">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#4E5D53]">
+      <footer className="border-t border-[#E2E8F0] bg-white">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#475569]">
           <div className="space-y-1">
-            <p className="font-medium text-[#16211B]">{t.footer.copyright}</p>
+            <p className="font-medium text-[#0F172A]">{t.footer.copyright}</p>
             <p className="font-mono text-[11px]">{t.footer.standards}</p>
           </div>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="text-[#4E5D53] hover:text-[#163C29] font-medium cursor-pointer"
+            className="text-[#475569] hover:text-[#0F3D2E] font-medium cursor-pointer"
           >
             {t.footer.backToTop}
           </button>

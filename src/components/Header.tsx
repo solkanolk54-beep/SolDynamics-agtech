@@ -36,8 +36,8 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#D7DFD1]">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 md:gap-8">
+    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#E2E8F0]">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 lg:gap-8">
         {/* Zone 1: Single text element wordmark */}
         <button
           type="button"
@@ -45,61 +45,61 @@ export const Header: React.FC<HeaderProps> = ({
             onSwitchView('showcase');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="text-base sm:text-xl font-display font-bold tracking-tight text-[#163C29] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E5B3C]"
+          className="text-base sm:text-xl font-display font-bold tracking-tight text-[#0F3D2E] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B7A4B]"
         >
           {t.brand}
         </button>
 
-        {/* Zone 2: 4–5 concise single-line nav links */}
+        {/* Zone 2: 5 concise single-line nav links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-6 text-sm font-medium text-[#4E5D53]"
+          className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#475569]"
         >
           <button
             type="button"
             onClick={() => handleLinkClick('architecture')}
-            className="hover:text-[#163C29] hover:underline decoration-[#C28E27] underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer py-2"
+            className="hover:text-[#0F3D2E] hover:underline decoration-[#D9822B] underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer py-2"
           >
             {t.nav.platform}
           </button>
           <button
             type="button"
             onClick={() => handleLinkClick('seasons')}
-            className="hover:text-[#163C29] hover:underline decoration-[#C28E27] underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer py-2"
+            className="hover:text-[#0F3D2E] hover:underline decoration-[#D9822B] underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer py-2"
           >
             {t.nav.seasons}
           </button>
           <button
             type="button"
             onClick={() => handleLinkClick('roi')}
-            className="hover:text-[#163C29] hover:underline decoration-[#C28E27] underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer py-2"
+            className="hover:text-[#0F3D2E] hover:underline decoration-[#D9822B] underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer py-2"
           >
             {t.nav.roi}
           </button>
           <button
             type="button"
             onClick={() => handleLinkClick('diagnosis')}
-            className="hover:text-[#163C29] hover:underline decoration-[#C28E27] underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer py-2"
+            className="hover:text-[#0F3D2E] hover:underline decoration-[#D9822B] underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer py-2"
           >
             {t.nav.diagnosis}
           </button>
           <button
             type="button"
             onClick={() => handleLinkClick('command')}
-            className={`hover:text-[#163C29] hover:underline decoration-[#C28E27] underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer py-2 ${
-              activeView === 'command' ? 'text-[#163C29] font-semibold underline' : ''
+            className={`hover:text-[#0F3D2E] hover:underline decoration-[#D9822B] underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer py-2 ${
+              activeView === 'command' ? 'text-[#0F3D2E] font-semibold underline' : ''
             }`}
           >
             {t.nav.command}
           </button>
         </nav>
 
-        {/* Zone 3: 1 primary action */}
+        {/* Zone 3: 1 primary action + mobile drawer toggle */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={() => onSwitchView(activeView === 'showcase' ? 'command' : 'showcase')}
-            className="px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#163C29] hover:bg-[#1E5B3C] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[40px]"
+            className="px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#0F3D2E] hover:bg-[#1B7A4B] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[44px]"
           >
             {activeView === 'showcase' ? t.nav.ctaCommand : t.nav.ctaShowcase}
           </button>
@@ -108,51 +108,51 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="md:hidden p-2 rounded-lg text-[#16211B] hover:bg-[#ECF0E8] min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
+            className="lg:hidden p-2 rounded-lg text-[#0F172A] hover:bg-[#EEF3F0] min-h-[48px] min-w-[48px] flex items-center justify-center cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile & Tablet Slide Drawer with 48px touch targets */}
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile Navigation"
-          className="md:hidden border-t border-[#D7DFD1] bg-white px-4 py-3 flex flex-col gap-1"
+          className="lg:hidden border-t border-[#E2E8F0] bg-white px-4 py-3 flex flex-col gap-1.5 shadow-lg"
         >
           <button
             type="button"
             onClick={() => handleLinkClick('architecture')}
-            className="text-start py-2.5 px-3 rounded-md text-sm font-medium text-[#16211B] hover:bg-[#F6F7F4]"
+            className="text-start px-3.5 rounded-lg text-sm font-medium text-[#0F172A] hover:bg-[#F7F9F8] min-h-[48px] flex items-center"
           >
             {t.nav.platform}
           </button>
           <button
             type="button"
             onClick={() => handleLinkClick('seasons')}
-            className="text-start py-2.5 px-3 rounded-md text-sm font-medium text-[#16211B] hover:bg-[#F6F7F4]"
+            className="text-start px-3.5 rounded-lg text-sm font-medium text-[#0F172A] hover:bg-[#F7F9F8] min-h-[48px] flex items-center"
           >
             {t.nav.seasons}
           </button>
           <button
             type="button"
             onClick={() => handleLinkClick('roi')}
-            className="text-start py-2.5 px-3 rounded-md text-sm font-medium text-[#16211B] hover:bg-[#F6F7F4]"
+            className="text-start px-3.5 rounded-lg text-sm font-medium text-[#0F172A] hover:bg-[#F7F9F8] min-h-[48px] flex items-center"
           >
             {t.nav.roi}
           </button>
           <button
             type="button"
             onClick={() => handleLinkClick('diagnosis')}
-            className="text-start py-2.5 px-3 rounded-md text-sm font-medium text-[#16211B] hover:bg-[#F6F7F4]"
+            className="text-start px-3.5 rounded-lg text-sm font-medium text-[#0F172A] hover:bg-[#F7F9F8] min-h-[48px] flex items-center"
           >
             {t.nav.diagnosis}
           </button>
           <button
             type="button"
             onClick={() => handleLinkClick('command')}
-            className="text-start py-2.5 px-3 rounded-md text-sm font-medium text-[#163C29] bg-[#ECF0E8]"
+            className="text-start px-3.5 rounded-lg text-sm font-semibold text-[#0F3D2E] bg-[#EEF3F0] min-h-[48px] flex items-center"
           >
             {t.nav.command}
           </button>

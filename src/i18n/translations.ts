@@ -34,6 +34,7 @@ export interface TranslationBundle {
     subheadline: string;
     primaryCta: string;
     secondaryCta: string;
+    requestQuoteCta: string;
     kpis: Array<{
       value: string;
       label: string;
@@ -80,7 +81,9 @@ export interface TranslationBundle {
     title: string;
     subtitle: string;
     farmArea: string;
+    exactHectaresInput: string;
     cropType: string;
+    seasonType: string;
     modulesTitle: string;
     modules: {
       rtk: string;
@@ -89,6 +92,7 @@ export interface TranslationBundle {
     };
     results: {
       annualSavings: string;
+      estimatedRangeBadge: string;
       waterSaved: string;
       fuelSaved: string;
       fertilizerSaved: string;
@@ -96,8 +100,34 @@ export interface TranslationBundle {
       kitEstimate: string;
       payback: string;
       monthsUnit: string;
+      transferToQuoteBtn: string;
     };
     crops: Record<CropCategory, string>;
+  };
+  quoteModal: {
+    title: string;
+    subtitle: string;
+    transferredHint: string;
+    fullNameLabel: string;
+    fullNamePlaceholder: string;
+    contactLabel: string;
+    contactPlaceholder: string;
+    regionLabel: string;
+    regionPlaceholder: string;
+    cropLabel: string;
+    areaLabel: string;
+    seasonLabel: string;
+    challengeLabel: string;
+    challengePlaceholder: string;
+    submitBtn: string;
+    submittingBtn: string;
+    closeBtn: string;
+    confirmationTitle: string;
+    confirmationSubtitle: string;
+    referenceId: string;
+    statusLabel: string;
+    newRequestBtn: string;
+    validationError: string;
   };
   diagnosis: {
     eyebrow: string;
@@ -290,6 +320,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         'SolDynbamics agtech unifies GNSS RTK auto-steering hardware, multispectral NDVI satellite mapping, and solar IoT soil telemetry into one offline-resilient platform built for rural 3G/4G dead zones.',
       primaryCta: 'Launch Field Command',
       secondaryCta: 'Calculate Input Savings',
+      requestQuoteCta: 'Request Diagnosis / Quote',
       kpis: [
         {
           value: '1.8 cm',
@@ -423,7 +454,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       subtitle:
         'Estimate annual water, diesel, and fertilizer savings from RTK pass accuracy and variable-rate irrigation.',
       farmArea: 'Cultivated Area',
+      exactHectaresInput: 'Exact Hectares',
       cropType: 'Primary Crop Profile',
+      seasonType: 'Target Season',
       modulesTitle: 'Active SolDynbamics agtech Modules',
       modules: {
         rtk: 'GNSS RTK Auto-Steering (1.8 cm)',
@@ -432,6 +465,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       },
       results: {
         annualSavings: 'Projected Annual Savings',
+        estimatedRangeBadge: 'Estimated range (±5% seasonal variance)',
         waterSaved: 'Water Conserved / Year',
         fuelSaved: 'Diesel Fuel Saved / Year',
         fertilizerSaved: 'Fertilizer & Inputs Saved',
@@ -439,6 +473,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         kitEstimate: 'Estimated Hardware Kit',
         payback: 'Estimated Payback Period',
         monthsUnit: 'months',
+        transferToQuoteBtn: 'Request Diagnosis with These Figures',
       },
       crops: {
         olives: 'Olive Groves',
@@ -446,6 +481,31 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         cereals: 'Cereal & Grain Plains',
         greenhouse: 'Protected Greenhouses',
       },
+    },
+    quoteModal: {
+      title: 'Request Field Diagnosis & Quote',
+      subtitle: 'Submit your farm details for an engineering topology plan and localized deployment quote.',
+      transferredHint: 'Pre-filled with your active ROI calculator estimate.',
+      fullNameLabel: 'Full Name or Cooperative',
+      fullNamePlaceholder: 'e.g. Karim Benali',
+      contactLabel: 'Phone or Email',
+      contactPlaceholder: '+213 550 00 00 00 or ops@domain.dz',
+      regionLabel: 'Wilaya / Agricultural Region',
+      regionPlaceholder: 'e.g. Mila · Beni Haroun',
+      cropLabel: 'Crop Profile',
+      areaLabel: 'Area (Hectares)',
+      seasonLabel: 'Target Season',
+      challengeLabel: 'Primary Field Challenge',
+      challengePlaceholder: 'e.g. Deficit irrigation control and AB-line guidance on terraced slopes',
+      submitBtn: 'Submit Diagnosis Request',
+      submittingBtn: 'Submitting...',
+      closeBtn: 'Close',
+      confirmationTitle: 'Diagnosis Request Confirmed',
+      confirmationSubtitle: 'Your agricultural telemetry and ROI profile has been queued for our field engineering team.',
+      referenceId: 'Reference ID',
+      statusLabel: 'Queue Status',
+      newRequestBtn: 'Submit Another Request',
+      validationError: 'Please complete your name, contact, region, and challenge (at least 5 characters).',
     },
     diagnosis: {
       eyebrow: 'Architecture & BOM Generator',
@@ -671,6 +731,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         'SolDynbamics agtech unifie le guidage automatique GNSS RTK, la cartographie multispectrale NDVI et la télémétrie IoT solaire dans une plateforme résiliente hors ligne conçue pour les zones rurales.',
       primaryCta: 'Ouvrir le Poste Terrain',
       secondaryCta: 'Calculer les Économies',
+      requestQuoteCta: 'Demander un Diagnostic / Devis',
       kpis: [
         {
           value: '1,8 cm',
@@ -804,7 +865,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       subtitle:
         'Estimez vos économies annuelles d’eau, de gasoil et d’engrais grâce au guidage RTK et à l’irrigation modulée.',
       farmArea: 'Surface Cultivée',
+      exactHectaresInput: 'Surface exacte (ha)',
       cropType: 'Culture Principale',
+      seasonType: 'Saison Cible',
       modulesTitle: 'Modules SolDynbamics agtech Actifs',
       modules: {
         rtk: 'Autoguidage GNSS RTK (1,8 cm)',
@@ -813,6 +876,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       },
       results: {
         annualSavings: 'Économies Annuelles Estimées',
+        estimatedRangeBadge: 'Plage estimée (±5 % selon saison)',
         waterSaved: 'Eau Économisée / An',
         fuelSaved: 'Carburant Économisé / An',
         fertilizerSaved: 'Engrais & Intrants Économisés',
@@ -820,6 +884,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         kitEstimate: 'Investissement Kit Estimé',
         payback: 'Retour sur Investissement',
         monthsUnit: 'mois',
+        transferToQuoteBtn: 'Demander un Devis avec ces Chiffres',
       },
       crops: {
         olives: 'Oliveraies',
@@ -827,6 +892,31 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         cereals: 'Plaines Céréalières',
         greenhouse: 'Serres Maraîchères',
       },
+    },
+    quoteModal: {
+      title: 'Demande de Diagnostic Terrain & Devis',
+      subtitle: 'Transmettez votre configuration pour recevoir une architecture matérielle et un devis détaillé.',
+      transferredHint: 'Pré-rempli avec votre simulation d’économies ROI.',
+      fullNameLabel: 'Nom Complet ou Coopérative',
+      fullNamePlaceholder: 'ex. Karim Benali',
+      contactLabel: 'Téléphone ou Email',
+      contactPlaceholder: '+213 550 00 00 00 ou ops@domaine.dz',
+      regionLabel: 'Wilaya / Bassin Agricole',
+      regionPlaceholder: 'ex. Mila · Beni Haroun',
+      cropLabel: 'Type de Culture',
+      areaLabel: 'Surface (Hectares)',
+      seasonLabel: 'Saison Cible',
+      challengeLabel: 'Défi Principal sur le Terrain',
+      challengePlaceholder: 'ex. Régulation goutte-à-goutte et guidage RTK sur parcelles en pente',
+      submitBtn: 'Envoyer la Demande',
+      submittingBtn: 'Envoi en cours...',
+      closeBtn: 'Fermer',
+      confirmationTitle: 'Demande de Diagnostic Enregistrée',
+      confirmationSubtitle: 'Votre profil agronomique et votre simulation ROI ont été transmis à notre équipe d’ingénierie.',
+      referenceId: 'Référence',
+      statusLabel: 'Statut',
+      newRequestBtn: 'Nouvelle Demande',
+      validationError: 'Renseignez votre nom, contact, région et défi principal (5 caractères min.).',
     },
     diagnosis: {
       eyebrow: 'Générateur Architecture & Devis',
@@ -1052,6 +1142,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         'تجمع منصة SolDynbamics agtech بين أجهزة التوجيه الآلي GNSS RTK، وخرائط الأقمار الصناعية متعددة الأطياف NDVI، ومجسات التربة الشمسية ضمن نظام يعمل بسلاسة حتى في المناطق الريفية المنقطعة عن الشبكة.',
       primaryCta: 'تشغيل غرفة العمليات',
       secondaryCta: 'حساب توفير المدخلات',
+      requestQuoteCta: 'طلب تشخيص وعرض سعر',
       kpis: [
         {
           value: '1.8 سم',
@@ -1185,7 +1276,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       subtitle:
         'احسب التوفير السنوي المتوقع في المياه والوقود والأسمدة عند اعتماد التوجيه الدقيق والري متغير المعدل.',
       farmArea: 'المساحة المزروعة',
+      exactHectaresInput: 'المساحة الدقيقة (هكتار)',
       cropType: 'نوع المحصول الرئيسي',
+      seasonType: 'الموسم المستهدف',
       modulesTitle: 'الوحدات المفعّلة',
       modules: {
         rtk: 'التوجيه الآلي GNSS RTK (1.8 سم)',
@@ -1194,6 +1287,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       },
       results: {
         annualSavings: 'التوفير السنوي المتوقع',
+        estimatedRangeBadge: 'نطاق تقديري (±5% حسب الموسم)',
         waterSaved: 'المياه الموفّرة سنوياً',
         fuelSaved: 'الوقود الموفّر سنوياً',
         fertilizerSaved: 'الأسمدة والمدخلات الموفّرة',
@@ -1201,6 +1295,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         kitEstimate: 'تكلفة التجهيز التقديرية',
         payback: 'فترة استرداد التكلفة',
         monthsUnit: 'شهراً',
+        transferToQuoteBtn: 'طلب تشخيص وعرض سعر بهذه الأرقام',
       },
       crops: {
         olives: 'بساتين الزيتون',
@@ -1208,6 +1303,31 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         cereals: 'سهول الحبوب والقمح',
         greenhouse: 'البيوت المحمية',
       },
+    },
+    quoteModal: {
+      title: 'طلب تشخيص ميداني وعرض سعر',
+      subtitle: 'أدخل بيانات المزرعة لإعداد خطة العتاد والتوجيه المخصصة وعرض السعر المبدئي.',
+      transferredHint: 'تمت تعبئة الأرقام تلقائياً من حاسبة التوفير.',
+      fullNameLabel: 'الاسم الكامل أو التعاونية',
+      fullNamePlaceholder: 'مثال: كريم بن علي',
+      contactLabel: 'رقم الهاتف أو البريد الإلكتروني',
+      contactPlaceholder: '+213 550 00 00 00 أو ops@domain.dz',
+      regionLabel: 'الولاية / المنطقة الفلاحية',
+      regionPlaceholder: 'مثال: ميلة · بني هارون',
+      cropLabel: 'نوع المحصول',
+      areaLabel: 'المساحة (هكتار)',
+      seasonLabel: 'الموسم المستهدف',
+      challengeLabel: 'التحدي الميداني الأساسي',
+      challengePlaceholder: 'مثال: ترشيد مياه الري بالتنقيط وتنظيم مسارات الجرار في المنحدرات',
+      submitBtn: 'إرسال طلب التشخيص',
+      submittingBtn: 'جاري الإرسال...',
+      closeBtn: 'إغلاق',
+      confirmationTitle: 'تم استلام طلب التشخيص بنجاح',
+      confirmationSubtitle: 'تم تسجيل بيانات المزرعة ونتائج الحاسبة وإحالتها إلى فريق الهندسة الميدانية.',
+      referenceId: 'رقم المرجع',
+      statusLabel: 'الحالة',
+      newRequestBtn: 'تقديم طلب آخر',
+      validationError: 'يرجى إكمال الاسم، وسيلة الاتصال، الولاية، ووصف التحدي (5 أحرف على الأقل).',
     },
     diagnosis: {
       eyebrow: 'مولّد البنية وعرض السعر',

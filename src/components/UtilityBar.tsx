@@ -22,20 +22,20 @@ export const UtilityBar: React.FC<UtilityBarProps> = ({
   onChangeAreaUnit,
 }) => {
   return (
-    <div className="bg-[#ECF0E8] border-b border-[#D7DFD1]">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-4 text-xs">
-        <span className="text-[#4E5D53] font-medium leading-relaxed">
+    <div className="bg-[#EEF3F0] border-b border-[#E2E8F0]">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <span className="text-[#475569] font-medium leading-relaxed">
           {t.hero.regionNote}
         </span>
 
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4">
           {/* Language Selector */}
           <div className="flex items-center gap-2">
-            <span className="text-[#4E5D53] font-medium">{t.utility.language}:</span>
+            <span className="text-[#475569] font-medium">{t.utility.language}:</span>
             <div
               role="group"
               aria-label={t.utility.language}
-              className="inline-flex items-center bg-[#DDE4D6] p-0.5 rounded-md"
+              className="inline-flex items-center bg-[#E2E8F0]/80 p-0.5 rounded-lg"
             >
               {(
                 [
@@ -48,10 +48,10 @@ export const UtilityBar: React.FC<UtilityBarProps> = ({
                   key={item.code}
                   type="button"
                   onClick={() => onChangeLanguage(item.code)}
-                  className={`px-2.5 py-1 rounded text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     language === item.code
-                      ? 'bg-[#163C29] text-white'
-                      : 'text-[#16211B] hover:text-[#163C29]'
+                      ? 'bg-[#0F3D2E] text-white'
+                      : 'text-[#0F172A] hover:text-[#0F3D2E]'
                   }`}
                 >
                   {item.label}
@@ -62,21 +62,21 @@ export const UtilityBar: React.FC<UtilityBarProps> = ({
 
           {/* Currency Selector */}
           <div className="flex items-center gap-2">
-            <span className="text-[#4E5D53] font-medium">{t.utility.currency}:</span>
+            <span className="text-[#475569] font-medium">{t.utility.currency}:</span>
             <div
               role="group"
               aria-label={t.utility.currency}
-              className="inline-flex items-center bg-[#DDE4D6] p-0.5 rounded-md"
+              className="inline-flex items-center bg-[#E2E8F0]/80 p-0.5 rounded-lg"
             >
               {(['DZD', 'EUR', 'USD'] as const).map((curr) => (
                 <button
                   key={curr}
                   type="button"
                   onClick={() => onChangeCurrency(curr)}
-                  className={`px-2.5 py-1 rounded text-xs font-mono font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-2.5 py-1.5 rounded-md text-xs font-mono font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     currency === curr
-                      ? 'bg-white text-[#163C29] shadow-xs'
-                      : 'text-[#16211B] hover:text-[#163C29]'
+                      ? 'bg-white text-[#0F3D2E] shadow-xs'
+                      : 'text-[#0F172A] hover:text-[#0F3D2E]'
                   }`}
                 >
                   {curr}
@@ -87,11 +87,11 @@ export const UtilityBar: React.FC<UtilityBarProps> = ({
 
           {/* Area Unit Selector */}
           <div className="flex items-center gap-2">
-            <span className="text-[#4E5D53] font-medium">{t.utility.areaUnit}:</span>
+            <span className="text-[#475569] font-medium">{t.utility.areaUnit}:</span>
             <div
               role="group"
               aria-label={t.utility.areaUnit}
-              className="inline-flex items-center bg-[#DDE4D6] p-0.5 rounded-md"
+              className="inline-flex items-center bg-[#E2E8F0]/80 p-0.5 rounded-lg"
             >
               {(
                 [
@@ -103,10 +103,10 @@ export const UtilityBar: React.FC<UtilityBarProps> = ({
                   key={u.code}
                   type="button"
                   onClick={() => onChangeAreaUnit(u.code)}
-                  className={`px-2.5 py-1 rounded text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     areaUnit === u.code
-                      ? 'bg-white text-[#163C29] shadow-xs'
-                      : 'text-[#16211B] hover:text-[#163C29]'
+                      ? 'bg-white text-[#0F3D2E] shadow-xs'
+                      : 'text-[#0F172A] hover:text-[#0F3D2E]'
                   }`}
                 >
                   {u.label}
