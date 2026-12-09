@@ -29,6 +29,7 @@ import {
   UserRole,
 } from '../utils/agtechCalculations';
 import { FieldGisCanvas, GisLayerFlags } from './FieldGisCanvas';
+import { ParcelGuidanceManager } from './ParcelGuidanceManager';
 
 interface CommandDashboardProps {
   t: TranslationBundle;
@@ -385,27 +386,27 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
   const locale = language === 'fr' ? 'fr-FR' : language === 'ar' ? 'ar-DZ' : 'en-US';
 
   return (
-    <main className="bg-[#F6F7F4] py-8 lg:py-10">
+    <main className="bg-[#F7F9F8] py-8 lg:py-10">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-6">
         {/* Command Top Bar */}
-        <div className="rounded-xl border border-[#D7DFD1] bg-white p-5 space-y-4">
+        <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 space-y-4">
           <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
             <div className="max-w-lg">
-              <h1 className="text-2xl font-display font-bold text-[#16211B]">{t.command.title}</h1>
-              <p className="mt-1 text-sm text-[#4E5D53]">{t.command.subtitle}</p>
+              <h1 className="text-2xl font-display font-bold text-[#0F172A]">{t.command.title}</h1>
+              <p className="mt-1 text-sm text-[#475569]">{t.command.subtitle}</p>
             </div>
 
             <div className="flex flex-wrap xl:flex-nowrap items-center gap-3 shrink-0">
               {/* Parcel Selector */}
               <div className="flex flex-col gap-1">
-                <label htmlFor="cmd-parcel" className="text-xs font-medium text-[#4E5D53]">
+                <label htmlFor="cmd-parcel" className="text-xs font-medium text-[#475569]">
                   {t.command.parcelLabel}
                 </label>
                 <select
                   id="cmd-parcel"
                   value={selectedParcelId}
                   onChange={(e) => handleParcelChange(e.target.value)}
-                  className="px-3 py-2 rounded-lg border border-[#C7D2C0] bg-white text-sm font-medium text-[#16211B] min-h-[40px]"
+                  className="px-3 py-2 rounded-lg border border-[#CBD5E1] bg-white text-sm font-medium text-[#0F172A] min-h-[40px]"
                 >
                   {FARM_PARCELS.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -417,7 +418,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
 
               {/* Connectivity Toggle */}
               <div className="flex flex-col gap-1">
-                <span className="text-xs font-medium text-[#4E5D53]">
+                <span className="text-xs font-medium text-[#475569]">
                   {t.command.connectivityLabel}
                 </span>
                 <button
@@ -426,7 +427,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                   onClick={() => setIsOnline((prev) => !prev)}
                   className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[40px] ${
                     isOnline
-                      ? 'bg-[#ECF0E8] border-[#1E5B3C] text-[#163C29]'
+                      ? 'bg-[#EEF3F0] border-[#1B7A4B] text-[#0F3D2E]'
                       : 'bg-amber-50 border-amber-700 text-amber-900'
                   }`}
                 >
@@ -437,7 +438,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
 
               {/* RBAC Role Selector */}
               <div className="flex flex-col gap-1">
-                <label htmlFor="cmd-role" className="text-xs font-medium text-[#4E5D53]">
+                <label htmlFor="cmd-role" className="text-xs font-medium text-[#475569]">
                   {t.command.roleLabel}
                 </label>
                 <select
@@ -447,7 +448,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                     setRole(e.target.value as UserRole);
                     setSecurityFeedback(null);
                   }}
-                  className="px-3 py-2 rounded-lg border border-[#C7D2C0] bg-white text-sm font-medium text-[#16211B] min-h-[40px]"
+                  className="px-3 py-2 rounded-lg border border-[#CBD5E1] bg-white text-sm font-medium text-[#0F172A] min-h-[40px]"
                 >
                   {(['owner', 'agronomist', 'operator', 'auditor'] as UserRole[]).map((r) => (
                     <option key={r} value={r}>
@@ -460,11 +461,11 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
           </div>
 
           {/* Segmented Workspace Mode Switch (Live GIS vs API/MQTT/PostGIS Spec) */}
-          <div className="pt-3 border-t border-[#ECEFE8] flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-3 border-t border-[#EEF3F0] flex flex-wrap items-center justify-between gap-3">
             <div
               role="tablist"
               aria-label="Command Workspace Mode"
-              className="inline-flex flex-wrap gap-1.5 p-1 rounded-lg bg-[#ECF0E8]"
+              className="inline-flex flex-wrap gap-1.5 p-1 rounded-lg bg-[#EEF3F0]"
             >
               <button
                 type="button"
@@ -474,8 +475,8 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                 onClick={() => setWorkspaceMode('live')}
                 className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   workspaceMode === 'live'
-                    ? 'bg-[#163C29] text-white'
-                    : 'text-[#16211B] hover:bg-white/70'
+                    ? 'bg-[#0F3D2E] text-white'
+                    : 'text-[#0F172A] hover:bg-white/70'
                 }`}
               >
                 {t.command.workspace.tabLive}
@@ -488,14 +489,14 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                 onClick={() => setWorkspaceMode('specs')}
                 className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   workspaceMode === 'specs'
-                    ? 'bg-[#163C29] text-white'
-                    : 'text-[#16211B] hover:bg-white/70'
+                    ? 'bg-[#0F3D2E] text-white'
+                    : 'text-[#0F172A] hover:bg-white/70'
                 }`}
               >
                 {t.command.workspace.tabSpecs}
               </button>
             </div>
-            <span className="text-xs font-mono text-[#4E5D53] tabular-nums">
+            <span className="text-xs font-mono text-[#475569] tabular-nums">
               {parcel.centroid} · {parcel.region}
             </span>
           </div>
@@ -505,10 +506,10 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
           <>
             {/* Spatial Intelligence Canvas + Live Hardware Telemetry */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              <div className="lg:col-span-8 rounded-xl border border-[#D7DFD1] bg-white p-5 space-y-4">
+              <div className="lg:col-span-8 rounded-xl border border-[#E2E8F0] bg-white p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-xs font-semibold text-[#4E5D53] me-2">
+                    <span className="text-xs font-semibold text-[#475569] me-2">
                       {t.command.layersTitle}:
                     </span>
                     {(
@@ -526,8 +527,8 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                         onClick={() => toggleLayer(layer.key)}
                         className={`px-3 py-1.5 rounded-md text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                           layers[layer.key]
-                            ? 'bg-[#163C29] text-white border-[#163C29]'
-                            : 'bg-[#F6F7F4] text-[#16211B] border-[#D7DFD1] hover:bg-[#ECF0E8]'
+                            ? 'bg-[#0F3D2E] text-white border-[#0F3D2E]'
+                            : 'bg-[#F7F9F8] text-[#0F172A] border-[#E2E8F0] hover:bg-[#EEF3F0]'
                         }`}
                       >
                         {layer.label}
@@ -539,7 +540,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                     <button
                       type="button"
                       onClick={() => setIsPassRunning((prev) => !prev)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#C7D2C0] text-xs font-medium text-[#16211B] hover:bg-[#F6F7F4] cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#CBD5E1] text-xs font-medium text-[#0F172A] hover:bg-[#F7F9F8] cursor-pointer whitespace-nowrap shrink-0"
                     >
                       {isPassRunning ? (
                         <Pause className="w-3.5 h-3.5" />
@@ -556,7 +557,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                       type="button"
                       aria-label={t.command.mapControls.zoomIn}
                       onClick={() => setZoom((z) => Math.min(1.8, Number((z + 0.2).toFixed(1))))}
-                      className="p-1.5 rounded-md border border-[#C7D2C0] text-[#16211B] hover:bg-[#F6F7F4] cursor-pointer"
+                      className="p-1.5 rounded-md border border-[#CBD5E1] text-[#0F172A] hover:bg-[#F7F9F8] cursor-pointer"
                     >
                       <ZoomIn className="w-4 h-4" />
                     </button>
@@ -564,7 +565,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                       type="button"
                       aria-label={t.command.mapControls.zoomOut}
                       onClick={() => setZoom((z) => Math.max(1.0, Number((z - 0.2).toFixed(1))))}
-                      className="p-1.5 rounded-md border border-[#C7D2C0] text-[#16211B] hover:bg-[#F6F7F4] cursor-pointer"
+                      className="p-1.5 rounded-md border border-[#CBD5E1] text-[#0F172A] hover:bg-[#F7F9F8] cursor-pointer"
                     >
                       <ZoomOut className="w-4 h-4" />
                     </button>
@@ -581,7 +582,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                 />
 
                 {/* Accessible Zone Selector Strip */}
-                <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#ECEFE8]">
+                <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#EEF3F0]">
                   <div className="flex flex-wrap items-center gap-2">
                     {parcel.zones.map((z) => (
                       <button
@@ -590,15 +591,15 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                         onClick={() => setSelectedZone(z)}
                         className={`px-3 py-1.5 rounded-md text-xs font-mono transition-colors cursor-pointer ${
                           selectedZone.id === z.id
-                            ? 'bg-[#163C29] text-white'
-                            : 'bg-[#ECF0E8] text-[#16211B] hover:bg-[#DDE4D6]'
+                            ? 'bg-[#0F3D2E] text-white'
+                            : 'bg-[#EEF3F0] text-[#0F172A] hover:bg-[#DDE4D6]'
                         }`}
                       >
                         {z.id} · {z.label}
                       </button>
                     ))}
                   </div>
-                  <div className="text-xs font-mono tabular-nums text-[#4E5D53]">
+                  <div className="text-xs font-mono tabular-nums text-[#475569]">
                     NDVI {selectedZone.ndvi.toFixed(2)} · {selectedZone.moisturePct}% VWC · VRI{' '}
                     {selectedZone.targetRatePct}%
                   </div>
@@ -607,38 +608,38 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
 
               {/* Right Column: Hardware & Soil Telemetry */}
               <div className="lg:col-span-4 space-y-6">
-                <div className="rounded-xl border border-[#D7DFD1] bg-white p-5">
-                  <h2 className="text-base font-display font-semibold text-[#16211B]">
+                <div className="rounded-xl border border-[#E2E8F0] bg-white p-5">
+                  <h2 className="text-base font-display font-semibold text-[#0F172A]">
                     {t.command.telemetry.title}
                   </h2>
-                  <dl className="mt-4 divide-y divide-[#ECEFE8]">
+                  <dl className="mt-4 divide-y divide-[#EEF3F0]">
                     <div className="py-3 flex items-center justify-between gap-4">
-                      <dt className="text-xs text-[#4E5D53]">{t.command.telemetry.rtkFix}</dt>
-                      <dd className="text-sm font-mono font-semibold text-[#163C29] tabular-nums">
+                      <dt className="text-xs text-[#475569]">{t.command.telemetry.rtkFix}</dt>
+                      <dd className="text-sm font-mono font-semibold text-[#0F3D2E] tabular-nums">
                         {t.command.telemetry.rtkValue}
                       </dd>
                     </div>
                     <div className="py-3 flex items-center justify-between gap-4">
-                      <dt className="text-xs text-[#4E5D53]">{t.command.telemetry.canBus}</dt>
-                      <dd className="text-sm font-mono font-medium text-[#16211B] tabular-nums">
+                      <dt className="text-xs text-[#475569]">{t.command.telemetry.canBus}</dt>
+                      <dd className="text-sm font-mono font-medium text-[#0F172A] tabular-nums">
                         {t.command.telemetry.canValue}
                       </dd>
                     </div>
                     <div className="py-3 flex items-center justify-between gap-4">
-                      <dt className="text-xs text-[#4E5D53]">{t.command.telemetry.soilMoisture}</dt>
-                      <dd className="text-sm font-mono font-semibold text-[#16211B] tabular-nums">
+                      <dt className="text-xs text-[#475569]">{t.command.telemetry.soilMoisture}</dt>
+                      <dd className="text-sm font-mono font-semibold text-[#0F172A] tabular-nums">
                         {selectedZone.moisturePct.toFixed(1)}% VWC
                       </dd>
                     </div>
                     <div className="py-3 flex items-center justify-between gap-4">
-                      <dt className="text-xs text-[#4E5D53]">{t.command.telemetry.ecSalinity}</dt>
-                      <dd className="text-sm font-mono font-semibold text-[#16211B] tabular-nums">
+                      <dt className="text-xs text-[#475569]">{t.command.telemetry.ecSalinity}</dt>
+                      <dd className="text-sm font-mono font-semibold text-[#0F172A] tabular-nums">
                         {parcel.ecSalinity.toFixed(2)} dS/m
                       </dd>
                     </div>
                     <div className="py-3 flex items-center justify-between gap-4">
-                      <dt className="text-xs text-[#4E5D53]">{t.command.telemetry.flowRate}</dt>
-                      <dd className="text-sm font-mono font-semibold text-[#16211B] tabular-nums">
+                      <dt className="text-xs text-[#475569]">{t.command.telemetry.flowRate}</dt>
+                      <dd className="text-sm font-mono font-semibold text-[#0F172A] tabular-nums">
                         {parcel.flowRateLMin.toFixed(1)} L/min
                       </dd>
                     </div>
@@ -646,28 +647,28 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                 </div>
 
                 {/* Security & Multi-Tenant RLS Inspector */}
-                <div className="rounded-xl border border-[#D7DFD1] bg-white p-5 space-y-4">
+                <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 space-y-4">
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-5 h-5 text-[#1E5B3C]" />
-                    <h2 className="text-base font-display font-semibold text-[#16211B]">
+                    <ShieldCheck className="w-5 h-5 text-[#1B7A4B]" />
+                    <h2 className="text-base font-display font-semibold text-[#0F172A]">
                       {t.command.security.title}
                     </h2>
                   </div>
 
                   <div>
-                    <span className="block text-xs text-[#4E5D53]">
+                    <span className="block text-xs text-[#475569]">
                       {t.command.security.rlsPolicy}
                     </span>
-                    <code className="mt-1 block p-2.5 rounded-lg bg-[#121D17] text-[#A7F3D0] text-xs font-mono break-all">
+                    <code className="mt-1 block p-2.5 rounded-lg bg-[#0F172A] text-[#A7F3D0] text-xs font-mono break-all">
                       {capabilities.rlsPolicyExpression}
                     </code>
                   </div>
 
                   <div>
-                    <span className="block text-xs text-[#4E5D53]">
+                    <span className="block text-xs text-[#475569]">
                       {t.command.security.mtlsStatus}
                     </span>
-                    <p className="mt-1 text-xs font-mono text-[#16211B]">
+                    <p className="mt-1 text-xs font-mono text-[#0F172A]">
                       {t.command.security.mtlsDetail}
                     </p>
                   </div>
@@ -679,8 +680,8 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                       onClick={handleExportGeoJson}
                       className={`w-full px-3.5 py-2 rounded-lg border text-xs font-medium flex items-center justify-between gap-2 ${
                         capabilities.canExportGeoJson
-                          ? 'bg-white border-[#C7D2C0] text-[#16211B] hover:bg-[#F6F7F4] cursor-pointer'
-                          : 'bg-[#F6F7F4] border-[#E4E9DF] text-[#8E9B90] cursor-not-allowed'
+                          ? 'bg-white border-[#CBD5E1] text-[#0F172A] hover:bg-[#F7F9F8] cursor-pointer'
+                          : 'bg-[#F7F9F8] border-[#E2E8F0] text-[#8E9B90] cursor-not-allowed'
                       }`}
                     >
                       <span>{t.command.security.exportGeoJson}</span>
@@ -699,8 +700,8 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                       onClick={handleCalibrateRtk}
                       className={`w-full px-3.5 py-2 rounded-lg border text-xs font-medium flex items-center justify-between gap-2 ${
                         capabilities.canCalibrateRtk
-                          ? 'bg-white border-[#C7D2C0] text-[#16211B] hover:bg-[#F6F7F4] cursor-pointer'
-                          : 'bg-[#F6F7F4] border-[#E4E9DF] text-[#8E9B90] cursor-not-allowed'
+                          ? 'bg-white border-[#CBD5E1] text-[#0F172A] hover:bg-[#F7F9F8] cursor-pointer'
+                          : 'bg-[#F7F9F8] border-[#E2E8F0] text-[#8E9B90] cursor-not-allowed'
                       }`}
                     >
                       <span>{t.command.security.calibrateRtk}</span>
@@ -717,7 +718,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                     <p
                       role="status"
                       data-testid="security-feedback"
-                      className="text-xs font-medium text-[#163C29] bg-[#ECF0E8] p-2.5 rounded-lg break-all"
+                      className="text-xs font-medium text-[#0F3D2E] bg-[#EEF3F0] p-2.5 rounded-lg break-all"
                     >
                       {securityFeedback}
                     </p>
@@ -726,20 +727,29 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
               </div>
             </div>
 
+            {/* Parcel & AB Guidance Manager */}
+            <ParcelGuidanceManager
+              t={t}
+              parcel={parcel}
+              role={role}
+              capabilities={capabilities}
+              isOnline={isOnline}
+            />
+
             {/* Offline-First Edge Sync Queue Panel */}
-            <section className="rounded-xl border border-[#D7DFD1] bg-white p-6">
-              <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-[#D7DFD1]">
+            <section className="rounded-xl border border-[#E2E8F0] bg-white p-6">
+              <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-[#E2E8F0]">
                 <div className="max-w-2xl">
-                  <h2 className="text-lg font-display font-bold text-[#16211B]">
+                  <h2 className="text-lg font-display font-bold text-[#0F172A]">
                     {t.command.offlineSync.title}
                   </h2>
-                  <p className="mt-1 text-sm text-[#4E5D53]">{t.command.offlineSync.subtitle}</p>
+                  <p className="mt-1 text-sm text-[#475569]">{t.command.offlineSync.subtitle}</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <span
                     data-testid="pending-sync-count"
                     className={`text-xs font-mono font-semibold tabular-nums px-3 py-1.5 rounded-md ${
-                      pendingCount > 0 ? 'bg-amber-100 text-amber-900' : 'bg-[#ECF0E8] text-[#16211B]'
+                      pendingCount > 0 ? 'bg-amber-100 text-amber-900' : 'bg-[#EEF3F0] text-[#0F172A]'
                     }`}
                   >
                     {t.command.offlineSync.pendingCount}: {pendingCount}
@@ -751,8 +761,8 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                     onClick={handleSyncQueue}
                     className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 min-h-[38px] ${
                       isOnline && pendingCount > 0
-                        ? 'bg-[#163C29] hover:bg-[#1E5B3C] text-white cursor-pointer'
-                        : 'bg-[#ECF0E8] text-[#8E9B90] cursor-not-allowed'
+                        ? 'bg-[#0F3D2E] hover:bg-[#1B7A4B] text-white cursor-pointer'
+                        : 'bg-[#EEF3F0] text-[#8E9B90] cursor-not-allowed'
                     }`}
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
@@ -765,7 +775,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                 <p
                   role="status"
                   data-testid="sync-feedback"
-                  className="mt-4 text-xs font-medium text-[#163C29] bg-[#ECF0E8] px-3 py-2 rounded-lg"
+                  className="mt-4 text-xs font-medium text-[#0F3D2E] bg-[#EEF3F0] px-3 py-2 rounded-lg"
                 >
                   {syncFeedback}
                 </p>
@@ -787,7 +797,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                         ? t.command.offlineSync.notePlaceholder
                         : t.command.offlineSync.auditorLocked
                     }
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#C7D2C0] text-sm text-[#16211B] disabled:bg-[#F6F7F4] disabled:text-[#8E9B90] focus:outline-2 focus:outline-[#1E5B3C]"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#CBD5E1] text-sm text-[#0F172A] disabled:bg-[#F7F9F8] disabled:text-[#8E9B90] focus:outline-2 focus:outline-[#1B7A4B]"
                   />
                   {noteError && (
                     <p role="alert" className="mt-1 text-xs text-red-700 font-medium">
@@ -800,8 +810,8 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                   disabled={!capabilities.canLogObservation}
                   className={`px-5 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 min-h-[42px] ${
                     capabilities.canLogObservation
-                      ? 'bg-[#163C29] hover:bg-[#1E5B3C] text-white cursor-pointer'
-                      : 'bg-[#ECF0E8] text-[#8E9B90] cursor-not-allowed'
+                      ? 'bg-[#0F3D2E] hover:bg-[#1B7A4B] text-white cursor-pointer'
+                      : 'bg-[#EEF3F0] text-[#8E9B90] cursor-not-allowed'
                   }`}
                 >
                   {t.command.offlineSync.logBtn}
@@ -812,7 +822,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
               <div className="mt-6 overflow-x-auto">
                 <table className="w-full text-sm border-collapse" data-testid="sync-ledger-table">
                   <thead>
-                    <tr className="border-b border-[#D7DFD1] text-xs text-[#4E5D53]">
+                    <tr className="border-b border-[#E2E8F0] text-xs text-[#475569]">
                       <th className="py-2 pe-3 text-start font-medium">ID</th>
                       <th className="py-2 pe-3 text-start font-medium">{t.command.parcelLabel}</th>
                       <th className="py-2 pe-3 text-start font-medium">
@@ -822,24 +832,24 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                       <th className="py-2 text-end font-medium">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#ECEFE8]">
+                  <tbody className="divide-y divide-[#EEF3F0]">
                     {packets.map((pkt) => (
                       <tr key={pkt.id} className="h-11">
-                        <td className="py-2.5 pe-3 font-mono text-xs text-[#4E5D53] whitespace-nowrap">
+                        <td className="py-2.5 pe-3 font-mono text-xs text-[#475569] whitespace-nowrap">
                           {pkt.id}
                         </td>
-                        <td className="py-2.5 pe-3 text-xs font-medium text-[#16211B] whitespace-nowrap">
+                        <td className="py-2.5 pe-3 text-xs font-medium text-[#0F172A] whitespace-nowrap">
                           {pkt.parcelName}
                         </td>
-                        <td className="py-2.5 pe-3 text-sm text-[#16211B]">{pkt.note}</td>
-                        <td className="py-2.5 pe-3 text-end font-mono text-xs tabular-nums text-[#4E5D53] whitespace-nowrap">
+                        <td className="py-2.5 pe-3 text-sm text-[#0F172A]">{pkt.note}</td>
+                        <td className="py-2.5 pe-3 text-end font-mono text-xs tabular-nums text-[#475569] whitespace-nowrap">
                           {pkt.soilMoisturePct.toFixed(1)}% · {pkt.ndviSample.toFixed(2)}
                         </td>
                         <td className="py-2.5 text-end text-xs font-medium whitespace-nowrap">
                           <span
                             className={
                               pkt.status === 'synced'
-                                ? 'text-[#1E5B3C]'
+                                ? 'text-[#1B7A4B]'
                                 : 'text-amber-700 font-semibold'
                             }
                           >
@@ -866,14 +876,14 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
           <div className="space-y-6" data-testid="arch-specs-panel">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* MQTT Topic Taxonomy */}
-              <section className="lg:col-span-6 rounded-xl border border-[#D7DFD1] bg-white p-6 space-y-4">
+              <section className="lg:col-span-6 rounded-xl border border-[#E2E8F0] bg-white p-6 space-y-4">
                 <div className="flex items-center gap-2">
-                  <Radio className="w-5 h-5 text-[#1E5B3C]" />
-                  <h2 className="text-base font-display font-bold text-[#16211B]">
+                  <Radio className="w-5 h-5 text-[#1B7A4B]" />
+                  <h2 className="text-base font-display font-bold text-[#0F172A]">
                     {t.command.workspace.mqttTitle}
                   </h2>
                 </div>
-                <p className="text-xs text-[#4E5D53] leading-relaxed">
+                <p className="text-xs text-[#475569] leading-relaxed">
                   {t.command.workspace.mqttSubtitle}
                 </p>
                 <ul className="space-y-2">
@@ -881,7 +891,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                     <li
                       key={topic}
                       dir="ltr"
-                      className="px-3 py-2 rounded-lg bg-[#121D17] text-[#A7F3D0] font-mono text-[11px] whitespace-nowrap overflow-x-auto"
+                      className="px-3 py-2 rounded-lg bg-[#0F172A] text-[#A7F3D0] font-mono text-[11px] whitespace-nowrap overflow-x-auto"
                     >
                       {topic}
                     </li>
@@ -890,17 +900,17 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
               </section>
 
               {/* REST API v1 Endpoints Contract */}
-              <section className="lg:col-span-6 rounded-xl border border-[#D7DFD1] bg-white p-6 space-y-4">
+              <section className="lg:col-span-6 rounded-xl border border-[#E2E8F0] bg-white p-6 space-y-4">
                 <div className="flex items-center gap-2">
-                  <Server className="w-5 h-5 text-[#1E5B3C]" />
-                  <h2 className="text-base font-display font-bold text-[#16211B]">
+                  <Server className="w-5 h-5 text-[#1B7A4B]" />
+                  <h2 className="text-base font-display font-bold text-[#0F172A]">
                     {t.command.workspace.restTitle}
                   </h2>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs border-collapse">
                     <thead>
-                      <tr className="border-b border-[#D7DFD1] text-[#4E5D53]">
+                      <tr className="border-b border-[#E2E8F0] text-[#475569]">
                         <th className="py-2 pe-3 text-start font-medium">
                           {t.command.workspace.restMethodCol}
                         </th>
@@ -912,16 +922,16 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#ECEFE8]">
+                    <tbody className="divide-y divide-[#EEF3F0]">
                       {(archSpec?.restEndpoints ?? []).map((ep) => (
                         <tr key={ep.path} className="h-10">
-                          <td className="py-2 pe-3 font-mono font-semibold text-[#163C29] whitespace-nowrap">
+                          <td className="py-2 pe-3 font-mono font-semibold text-[#0F3D2E] whitespace-nowrap">
                             {ep.method}
                           </td>
-                          <td className="py-2 pe-3 font-mono text-[#16211B] whitespace-nowrap">
+                          <td className="py-2 pe-3 font-mono text-[#0F172A] whitespace-nowrap">
                             {ep.path}
                           </td>
-                          <td className="py-2 text-[#4E5D53] whitespace-nowrap">{ep.auth}</td>
+                          <td className="py-2 text-[#475569] whitespace-nowrap">{ep.auth}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -929,20 +939,20 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                 </div>
 
                 {/* Live Endpoint Probe */}
-                <div className="pt-4 border-t border-[#ECEFE8] space-y-3">
+                <div className="pt-4 border-t border-[#EEF3F0] space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <h3 className="text-sm font-display font-semibold text-[#16211B]">
+                      <h3 className="text-sm font-display font-semibold text-[#0F172A]">
                         {t.command.workspace.liveCheckTitle}
                       </h3>
-                      <p className="text-xs text-[#4E5D53]">{t.command.workspace.liveCheckHint}</p>
+                      <p className="text-xs text-[#475569]">{t.command.workspace.liveCheckHint}</p>
                     </div>
                     <button
                       type="button"
                       data-testid="run-live-api-check"
                       disabled={isProbingApi}
                       onClick={handleRunLiveApiCheck}
-                      className="px-4 py-2 rounded-lg bg-[#163C29] hover:bg-[#1E5B3C] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      className="px-4 py-2 rounded-lg bg-[#0F3D2E] hover:bg-[#1B7A4B] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
                       {isProbingApi
                         ? t.command.workspace.liveCheckLoading
@@ -954,7 +964,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                     <pre
                       data-testid="live-api-probe-output"
                       dir="ltr"
-                      className="p-3.5 rounded-lg bg-[#121D17] text-[#F3C669] font-mono text-xs overflow-x-auto"
+                      className="p-3.5 rounded-lg bg-[#0F172A] text-[#F3C669] font-mono text-xs overflow-x-auto"
                     >
                       {liveProbeJson}
                     </pre>
@@ -964,30 +974,30 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
             </div>
 
             {/* Monorepo Workspace Architecture */}
-            <section className="rounded-xl border border-[#D7DFD1] bg-white p-6 space-y-4">
+            <section className="rounded-xl border border-[#E2E8F0] bg-white p-6 space-y-4">
               <div className="flex items-center gap-2">
-                <FolderTree className="w-5 h-5 text-[#1E5B3C]" />
-                <h2 className="text-base font-display font-bold text-[#16211B]">
+                <FolderTree className="w-5 h-5 text-[#1B7A4B]" />
+                <h2 className="text-base font-display font-bold text-[#0F172A]">
                   {t.command.workspace.monorepoTitle}
                 </h2>
               </div>
-              <p className="text-xs text-[#4E5D53]">{t.command.workspace.monorepoSubtitle}</p>
+              <p className="text-xs text-[#475569]">{t.command.workspace.monorepoSubtitle}</p>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {(archSpec?.monorepoStructure?.groups ?? []).map((group) => (
                   <div
                     key={group.name}
-                    className="rounded-lg border border-[#ECEFE8] bg-[#F6F7F4] p-4 space-y-2.5"
+                    className="rounded-lg border border-[#EEF3F0] bg-[#F7F9F8] p-4 space-y-2.5"
                   >
-                    <h3 dir="ltr" className="text-xs font-mono font-bold text-[#163C29]">
+                    <h3 dir="ltr" className="text-xs font-mono font-bold text-[#0F3D2E]">
                       {group.name}
                     </h3>
                     <ul className="space-y-2">
                       {group.items.map((item) => (
                         <li key={item.path} className="text-xs leading-snug">
-                          <span dir="ltr" className="block font-mono font-semibold text-[#16211B]">
+                          <span dir="ltr" className="block font-mono font-semibold text-[#0F172A]">
                             {item.path}
                           </span>
-                          <span className="text-[#4E5D53]">{item.purpose}</span>
+                          <span className="text-[#475569]">{item.purpose}</span>
                         </li>
                       ))}
                     </ul>
@@ -998,18 +1008,18 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
 
             {/* 10-Point Red Team Security Audit Checklist */}
             <section
-              className="rounded-xl border border-[#D7DFD1] bg-white p-6 space-y-5"
+              className="rounded-xl border border-[#E2E8F0] bg-white p-6 space-y-5"
               data-testid="redteam-checklist-section"
             >
-              <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[#ECEFE8]">
+              <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[#EEF3F0]">
                 <div className="max-w-2xl space-y-1">
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-5 h-5 text-[#1E5B3C]" />
-                    <h2 className="text-base font-display font-bold text-[#16211B]">
+                    <ShieldCheck className="w-5 h-5 text-[#1B7A4B]" />
+                    <h2 className="text-base font-display font-bold text-[#0F172A]">
                       {t.command.workspace.redTeamAudit.title}
                     </h2>
                   </div>
-                  <p className="text-xs text-[#4E5D53]">
+                  <p className="text-xs text-[#475569]">
                     {t.command.workspace.redTeamAudit.subtitle}
                   </p>
                 </div>
@@ -1018,7 +1028,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                   {redTeamAudit && (
                     <span
                       data-testid="redteam-audit-score"
-                      className="px-3 py-1.5 rounded-md bg-[#ECF0E8] text-[#163C29] text-xs font-mono font-bold tabular-nums"
+                      className="px-3 py-1.5 rounded-md bg-[#EEF3F0] text-[#0F3D2E] text-xs font-mono font-bold tabular-nums"
                     >
                       {redTeamAudit.passedCount}/{redTeamAudit.totalChecks} ·{' '}
                       {t.command.workspace.redTeamAudit.statusPassed}
@@ -1029,7 +1039,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                     data-testid="run-redteam-audit-btn"
                     disabled={isRunningAudit}
                     onClick={handleRunFullRedTeamAudit}
-                    className="px-4 py-2 rounded-lg bg-[#163C29] hover:bg-[#1E5B3C] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="px-4 py-2 rounded-lg bg-[#0F3D2E] hover:bg-[#1B7A4B] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
                     {t.command.workspace.redTeamAudit.runAuditBtn}
                   </button>
@@ -1038,7 +1048,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                       type="button"
                       data-testid="export-redteam-audit-btn"
                       onClick={handleExportAuditReport}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#C7D2C0] bg-white hover:bg-[#F6F7F4] text-[#16211B] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#CBD5E1] bg-white hover:bg-[#F7F9F8] text-[#0F172A] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>{t.command.workspace.redTeamAudit.exportAuditBtn}</span>
@@ -1057,9 +1067,9 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                   return (
                     <div
                       key={categoryKey}
-                      className="rounded-lg border border-[#ECEFE8] bg-[#F6F7F4] p-4 space-y-3"
+                      className="rounded-lg border border-[#EEF3F0] bg-[#F7F9F8] p-4 space-y-3"
                     >
-                      <h3 className="text-xs font-display font-bold text-[#163C29]">
+                      <h3 className="text-xs font-display font-bold text-[#0F3D2E]">
                         {t.command.workspace.redTeamAudit.categories[categoryKey]}
                       </h3>
                       <ul className="space-y-2.5">
@@ -1069,17 +1079,17 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                             <li
                               key={item.id}
                               data-testid={`audit-item-${item.id}`}
-                              className="rounded-md bg-white border border-[#E4E9DF] p-2.5 space-y-1.5"
+                              className="rounded-md bg-white border border-[#E2E8F0] p-2.5 space-y-1.5"
                             >
                               <div className="flex items-start justify-between gap-2">
-                                <span className="text-xs text-[#16211B] leading-snug">
+                                <span className="text-xs text-[#0F172A] leading-snug">
                                   {item.title}
                                 </span>
                                 <span className="shrink-0 mt-0.5">
                                   {liveCheck?.passed ? (
                                     <CheckCircle2
                                       aria-label={t.command.workspace.redTeamAudit.statusPassed}
-                                      className="w-4 h-4 text-[#1E5B3C]"
+                                      className="w-4 h-4 text-[#1B7A4B]"
                                     />
                                   ) : (
                                     <span className="inline-block w-3.5 h-3.5 rounded-sm border border-[#95A499]" />
@@ -1089,7 +1099,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                               {liveCheck && (
                                 <p
                                   dir="ltr"
-                                  className="text-[11px] font-mono text-[#1E5B3C] bg-[#ECF0E8] px-2 py-1 rounded"
+                                  className="text-[11px] font-mono text-[#1B7A4B] bg-[#EEF3F0] px-2 py-1 rounded"
                                 >
                                   {liveCheck.guardCode} · {liveCheck.evidence}
                                 </p>
@@ -1105,16 +1115,16 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
             </section>
 
             {/* OpenAPI 3.1 Specification & Red Team Contract Probe */}
-            <section className="rounded-xl border border-[#D7DFD1] bg-white p-6 space-y-4">
+            <section className="rounded-xl border border-[#E2E8F0] bg-white p-6 space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="max-w-2xl space-y-1">
                   <div className="flex items-center gap-2">
-                    <FileCode2 className="w-5 h-5 text-[#1E5B3C]" />
-                    <h2 className="text-base font-display font-bold text-[#16211B]">
+                    <FileCode2 className="w-5 h-5 text-[#1B7A4B]" />
+                    <h2 className="text-base font-display font-bold text-[#0F172A]">
                       {t.command.workspace.openApiTitle}
                     </h2>
                   </div>
-                  <p className="text-xs text-[#4E5D53]">{t.command.workspace.openApiSubtitle}</p>
+                  <p className="text-xs text-[#475569]">{t.command.workspace.openApiSubtitle}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <button
@@ -1122,7 +1132,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                     data-testid="run-redteam-probe"
                     disabled={isProbingRedTeam}
                     onClick={handleRunRedTeamProbe}
-                    className="px-4 py-2 rounded-lg bg-[#163C29] hover:bg-[#1E5B3C] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="px-4 py-2 rounded-lg bg-[#0F3D2E] hover:bg-[#1B7A4B] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
                     {t.command.workspace.redTeamBtn}
                   </button>
@@ -1131,7 +1141,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                     data-testid="download-openapi-btn"
                     disabled={!archSpec?.openApiYaml}
                     onClick={handleDownloadOpenApi}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#C7D2C0] bg-white hover:bg-[#F6F7F4] text-[#16211B] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#CBD5E1] bg-white hover:bg-[#F7F9F8] text-[#0F172A] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>{t.command.workspace.downloadOpenApiBtn}</span>
@@ -1143,7 +1153,7 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
                 <pre
                   data-testid="redteam-probe-output"
                   dir="ltr"
-                  className="p-3.5 rounded-lg bg-[#121D17] text-[#F3C669] font-mono text-xs overflow-x-auto"
+                  className="p-3.5 rounded-lg bg-[#0F172A] text-[#F3C669] font-mono text-xs overflow-x-auto"
                 >
                   {redTeamProbeJson}
                 </pre>
@@ -1151,24 +1161,24 @@ export const CommandDashboard: React.FC<CommandDashboardProps> = ({
 
               <pre
                 dir="ltr"
-                className="p-4 rounded-xl bg-[#121D17] text-[#A7F3D0] font-mono text-xs overflow-auto max-h-[360px] leading-relaxed"
+                className="p-4 rounded-xl bg-[#0F172A] text-[#A7F3D0] font-mono text-xs overflow-auto max-h-[360px] leading-relaxed"
               >
                 {archSpec?.openApiYaml || '# Loading openapi/openapi.yaml ...'}
               </pre>
             </section>
 
             {/* PostgreSQL + PostGIS + RLS Schema Viewer */}
-            <section className="rounded-xl border border-[#D7DFD1] bg-white p-6 space-y-3">
+            <section className="rounded-xl border border-[#E2E8F0] bg-white p-6 space-y-3">
               <div className="flex items-center gap-2">
-                <Database className="w-5 h-5 text-[#1E5B3C]" />
-                <h2 className="text-base font-display font-bold text-[#16211B]">
+                <Database className="w-5 h-5 text-[#1B7A4B]" />
+                <h2 className="text-base font-display font-bold text-[#0F172A]">
                   {t.command.workspace.schemaTitle}
                 </h2>
               </div>
-              <p className="text-xs text-[#4E5D53]">{t.command.workspace.schemaSubtitle}</p>
+              <p className="text-xs text-[#475569]">{t.command.workspace.schemaSubtitle}</p>
               <pre
                 dir="ltr"
-                className="p-4 rounded-xl bg-[#121D17] text-[#D7DFD1] font-mono text-xs overflow-auto max-h-[420px] leading-relaxed"
+                className="p-4 rounded-xl bg-[#0F172A] text-[#E2E8F0] font-mono text-xs overflow-auto max-h-[420px] leading-relaxed"
               >
                 {archSpec?.sqlSchema || '-- Loading db/schema.sql ...'}
               </pre>

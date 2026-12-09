@@ -231,6 +231,37 @@ export interface TranslationBundle {
       emptyNoteError: string;
       auditorLocked: string;
     };
+    guidanceManager: {
+      title: string;
+      subtitle: string;
+      lineNameLabel: string;
+      lineNamePlaceholder: string;
+      lineTypeLabel: string;
+      swathWidthLabel: string;
+      headingLabel: string;
+      addLineBtn: string;
+      addingBtn: string;
+      retryQueuedBtn: string;
+      queuedBadge: string;
+      syncedBadge: string;
+      replayBadge: string;
+      loadingState: string;
+      emptyState: string;
+      auditorLocked: string;
+      validationError: string;
+      colName: string;
+      colType: string;
+      colSwath: string;
+      colHeading: string;
+      colSyncId: string;
+      colStatus: string;
+      lineTypes: {
+        AB: string;
+        A_PLUS: string;
+        CONTOUR: string;
+        CURVE: string;
+      };
+    };
     security: {
       title: string;
       rlsPolicy: string;
@@ -636,6 +667,38 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         queuedLabel: 'Queued Offline',
         emptyNoteError: 'Enter an observation note before logging.',
         auditorLocked: 'Read-only auditor role cannot create field scouting logs.',
+      },
+      guidanceManager: {
+        title: 'Parcel & AB Guidance Manager',
+        subtitle:
+          'Inspect PostGIS LineStringZ tracks and register sub-2 cm AB lines with deterministic client_sync_id offline replay.',
+        lineNameLabel: 'Guidance Track Name',
+        lineNamePlaceholder: 'e.g. North Ridge Olive Row AB-02',
+        lineTypeLabel: 'Track Geometry',
+        swathWidthLabel: 'Swath Width (m)',
+        headingLabel: 'Bearing (°)',
+        addLineBtn: 'Register AB Line',
+        addingBtn: 'Saving Track...',
+        retryQueuedBtn: 'Sync Queued Tracks',
+        queuedBadge: 'Queued Offline',
+        syncedBadge: 'PostGIS Synced',
+        replayBadge: 'Idempotent Replay',
+        loadingState: 'Loading parcel guidance lines...',
+        emptyState: 'No AB guidance lines recorded for this parcel yet.',
+        auditorLocked: 'Auditor role is read-only; AB guidance modifications are restricted.',
+        validationError: 'Enter a track name (2+ chars), swath width (0.2–60 m), and bearing (0–360°).',
+        colName: 'Track Name',
+        colType: 'Mode',
+        colSwath: 'Swath',
+        colHeading: 'Bearing',
+        colSyncId: 'Sync Key',
+        colStatus: 'State',
+        lineTypes: {
+          AB: 'Straight AB',
+          A_PLUS: 'A+ Heading',
+          CONTOUR: 'Contour',
+          CURVE: 'Adaptive Curve',
+        },
       },
       security: {
         title: 'Multi-Tenant RLS & Hardware mTLS',
@@ -1048,6 +1111,38 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         emptyNoteError: 'Saisissez une note d’observation avant d’enregistrer.',
         auditorLocked: 'Le rôle auditeur en lecture seule ne peut pas créer de relevé terrain.',
       },
+      guidanceManager: {
+        title: 'Gestionnaire Parcelles & Lignes AB',
+        subtitle:
+          'Consultez les tracés PostGIS LineStringZ et enregistrez de nouvelles lignes AB (1,8 cm) avec idempotence client_sync_id.',
+        lineNameLabel: 'Nom de la Ligne AB',
+        lineNamePlaceholder: 'ex. Crête Nord Olivier AB-02',
+        lineTypeLabel: 'Géométrie',
+        swathWidthLabel: 'Largeur Travail (m)',
+        headingLabel: 'Cap (°)',
+        addLineBtn: 'Ajouter Ligne AB',
+        addingBtn: 'Enregistrement...',
+        retryQueuedBtn: 'Synchroniser Lignes',
+        queuedBadge: 'En File Hors Ligne',
+        syncedBadge: 'Synchronisé PostGIS',
+        replayBadge: 'Rejeu Idempotent',
+        loadingState: 'Chargement des lignes de guidage...',
+        emptyState: 'Aucune ligne de guidage AB enregistrée sur cette parcelle.',
+        auditorLocked: 'Le rôle auditeur est en lecture seule pour les lignes de guidage.',
+        validationError: 'Renseignez un nom (2+ car.), une largeur (0,2–60 m) et un cap (0–360°).',
+        colName: 'Ligne',
+        colType: 'Mode',
+        colSwath: 'Largeur',
+        colHeading: 'Cap',
+        colSyncId: 'Clé Synchro',
+        colStatus: 'État',
+        lineTypes: {
+          AB: 'AB Droite',
+          A_PLUS: 'Cap A+',
+          CONTOUR: 'Courbe Niveau',
+          CURVE: 'Courbe Adaptative',
+        },
+      },
       security: {
         title: 'Isolation RLS Multi-Locataire & mTLS',
         rlsPolicy: 'Portée PostgreSQL RLS Active',
@@ -1458,6 +1553,38 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         queuedLabel: 'مخزّن محلياً',
         emptyNoteError: 'يرجى كتابة ملاحظة ميدانية قبل التسجيل.',
         auditorLocked: 'دور المدقق للقراءة فقط ولا يسمح بإنشاء ملاحظات ميدانية.',
+      },
+      guidanceManager: {
+        title: 'إدارة القطع وخطوط التوجيه AB',
+        subtitle:
+          'استعراض مسارات PostGIS LineStringZ وإضافة خطوط توجيه RTK بدقة 1.8 سم مع دعم الحفظ دون إنترنت ومفتاح عدم التكرار client_sync_id.',
+        lineNameLabel: 'اسم خط التوجيه',
+        lineNamePlaceholder: 'مثال: مسار قطاع الزيتون الشمالي AB-02',
+        lineTypeLabel: 'نوع المسار',
+        swathWidthLabel: 'عرض العمل (م)',
+        headingLabel: 'زاوية السمت (°)',
+        addLineBtn: 'تسجيل خط AB',
+        addingBtn: 'جاري الحفظ...',
+        retryQueuedBtn: 'مزامنة الخطوط المعلّقة',
+        queuedBadge: 'مخزّن دون إنترنت',
+        syncedBadge: 'متزامن PostGIS',
+        replayBadge: 'تكرار محمي',
+        loadingState: 'جاري تحميل خطوط التوجيه للقطعة...',
+        emptyState: 'لا توجد خطوط توجيه AB مسجلة لهذه القطعة بعد.',
+        auditorLocked: 'دور المدقق للقراءة فقط ولا يسمح بتعديل خطوط التوجيه.',
+        validationError: 'يرجى إدخال اسم المسار (حرفان+)، وعرض العمل (0.2–60 م)، والزاوية (0–360°).',
+        colName: 'اسم الخط',
+        colType: 'النمط',
+        colSwath: 'العرض',
+        colHeading: 'الاتجاه',
+        colSyncId: 'معرّف المزامنة',
+        colStatus: 'الحالة',
+        lineTypes: {
+          AB: 'خط AB مستقيم',
+          A_PLUS: 'اتجاه A+',
+          CONTOUR: 'كنتور التضاريس',
+          CURVE: 'منحنى مرن',
+        },
       },
       security: {
         title: 'عزل البيانات RLS وهوية العتاد mTLS',
